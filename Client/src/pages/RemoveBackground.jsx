@@ -1,4 +1,4 @@
-import { Eraser, Sparkles } from "lucide-react";
+import { Eraser, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@clerk/react";
 import toast from "react-hot-toast";
@@ -12,15 +12,14 @@ const RemoveBackground = () => {
   const [content, setContent] = useState("");
 
   const { getToken } = useAuth();
+
   const onSubmitHandler = async (event) => {
     event.preventDefault();
     try {
       setLoading(true);
-
       const formData = new FormData();
       formData.append("image", input);
 
-      // Api call
       const { data } = await axios.post(
         "/api/ai/remove-image-background",
         formData,
@@ -34,62 +33,81 @@ const RemoveBackground = () => {
       }
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
-      {/* Left col */}
+    <div className="flex h-full flex-wrap items-start gap-5 overflow-y-scroll p-6 text-[#161615]">
       <form
         onSubmit={onSubmitHandler}
-        className="w-full max-w-lg p-4 bg-white rounded-lg border border-gray-200"
+        className="w-full max-w-lg rounded-md border border-[#E5E2DC] bg-white p-5"
       >
-        <div className="flex items-center gap-3">
-          <Sparkles className="w-6 text-[#FF4938]" />
-          <h1 className="text-xl font-semibold">Background Removal</h1>
+        <div className="flex items-center gap-2.5 border-b border-[#EEECE6] pb-3.5">
+          <Eraser className="h-5 w-5 text-[#14532D]" />
+          <h1 className="text-lg font-semibold">Background Removal</h1>
         </div>
-        <p className="mt-6 text-sm font-medium">Upload Image</p>
 
+        <label className="mt-5 block text-sm font-medium text-[#3D3B37]">
+          Upload Image
+        </label>
         <input
           accept="image/*"
           onChange={(event) => setInput(event.target.files[0])}
           type="file"
-          className="w-full p-2 px-3 mt-2 outline-none text-sm rounded-md border border-gray-300 text-gray-600"
+          className="mt-2 w-full rounded-md border border-[#D4D0C7] bg-[#FAF9F6] px-3 py-2 text-sm text-[#4C4A44] outline-none focus:border-[#14532D]"
           required
         />
-        <p className="mt-1 mb-6 text-xs text-gray-500 font-light">
-          Supports JPG, PNG, and other image formats
+        <p className="mt-1.5 mb-6 text-xs text-[#6E6B63]">
+          Supports JPG, PNG, and WebP images.
         </p>
 
         <button
           disabled={loading}
-          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#F6AB41] to-[#FF4938] text-white px-4 py-2 text-sm rounded-lg cursor-pointer disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0F3F22] disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
-            <span className="w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin"></span>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
           ) : (
-            <Eraser className="w-5 " />
+            <Eraser className="h-4 w-4" />
           )}
           Remove Background
         </button>
       </form>
 
-      {/* Right col */}
-      <div className="w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border border-gray-200 min-h-96 max-h-[600px]">
-        <div className="flex items-center gap-3">
-          <Eraser className="w-5 h-5 text-[#FF4938]" />
-          <h1 className="text-xl font-semibold">Processed Image</h1>
-        </div>
-        {
-          !content?(<div className="flex-1 flex justify-center items-center">
-          <div className="text-sm flex flex-col items-center gap-3 text-gray-400">
-            <Eraser className="w-9 h-9" />
-            <p>Upload an image and click "Remove Background" to get started</p>
+      <div className="flex min-h-96 max-h-[640px] w-full max-w-xl flex-1 flex-col rounded-md border border-[#E5E2DC] bg-white p-5">
+        <div className="flex items-center justify-between border-b border-[#EEECE6] pb-3.5">
+          <div className="flex items-center gap-2">
+            <Eraser className="h-4 w-4 text-[#14532D]" />
+            <h2 className="text-lg font-semibold">Processed Image</h2>
           </div>
-        </div>):(<div className="h-full">
-          <img src={content} alt="Generate-Images"  className="w-full h-full mt-3"/>
-        </div>)
-        }
+          {content && (
+            <a
+              href={content}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E5E2DC] bg-[#FAF9F6] px-2.5 py-1 text-xs font-medium text-[#4C4A44] hover:border-[#161615] hover:text-[#161615]"
+            >
+              Open full <ExternalLink className="h-3 w-3" />
+            </a>
+          )}
+        </div>
+
+        {!content ? (
+          <div className="flex flex-1 flex-col items-center justify-center gap-2.5 text-center text-sm text-[#7A776F]">
+            <Eraser className="h-8 w-8 text-[#B5B1A7]" />
+            <p>Upload an image to isolate its foreground subject.</p>
+          </div>
+        ) : (
+          <div className="mt-4 overflow-auto">
+            <img
+              src={content}
+              alt="Background removed result"
+              className="w-full rounded-md border border-[#E5E2DC]"
+            />
+          </div>
+        )}
       </div>
     </div>
   );

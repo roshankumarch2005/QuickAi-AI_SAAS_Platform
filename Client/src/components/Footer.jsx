@@ -1,62 +1,83 @@
+import { useState } from "react";
+import toast from "react-hot-toast";
 import { assets } from "../assets/assets";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    toast.success("Subscribed to release notes.");
+    setEmail("");
+  };
+
   return (
-    <footer className="px-6 md:px-16 lg:px-24 mt-30 xl:px-32 pt-8 w-full text-gray-500">
-      <div className="flex flex-col md:flex-row justify-between w-full gap-10 border-b border-gray-500/30 pb-6">
-        <div className="md:max-w-96">
-          <img className="h-9" src={assets.logo} alt="logo" />
-          <p className="mt-4 text-sm">
-            Experience the power of AI with QuickAi. <br />
-            Transform your content creation with our collection of premium AI
-            tools. Write articles, generate images, and enhance your workflow
-          </p>
-        </div>
-        <div className="flex-1 flex items-start md:justify-end gap-20">
-          <div>
-            <h2 className="font-semibold mb-5 text-gray-800">Company</h2>
-            <ul className="text-sm space-y-2">
-              <li>
-                <a href="#">Home</a>
-              </li>
-              <li>
-                <a href="#">About us</a>
-              </li>
-              <li>
-                <a href="#">Contact us</a>
-              </li>
-              <li>
-                <a href="#">Privacy policy</a>
-              </li>
-            </ul>
+    <footer className="border-t border-[#E5E2DC] bg-[#F4F2ED] text-[#5C5A54]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
+        <div className="flex flex-col justify-between gap-10 border-b border-[#DCD8CF] pb-8 md:flex-row">
+          <div className="max-w-sm">
+            <img className="h-8" src={assets.logo} alt="QuickAI logo" />
+            <p className="mt-4 text-sm leading-relaxed">
+              A full-stack AI content and media workspace powered by PostgreSQL,
+              Clerk, Gemini, Clipdrop, and Cloudinary.
+            </p>
           </div>
-          <div>
-            <h2 className="font-semibold text-gray-800 mb-5">
-              Subscribe to our newsletter
-            </h2>
-            <div className="text-sm space-y-2">
-              <p>
-                The latest news, articles, and resources, sent to your inbox
-                weekly.
+
+          <div className="flex flex-col gap-10 sm:flex-row sm:gap-16">
+            <div>
+              <h3 className="text-sm font-semibold text-[#161615]">Workspace</h3>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li>
+                  <a href="#tools" className="hover:text-[#161615]">
+                    Tools
+                  </a>
+                </li>
+                <li>
+                  <a href="#feedback" className="hover:text-[#161615]">
+                    Feedback
+                  </a>
+                </li>
+                <li>
+                  <a href="#pricing" className="hover:text-[#161615]">
+                    Pricing
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-[#161615]">
+                Product Updates
+              </h3>
+              <p className="mt-2 max-w-xs text-sm">
+                Occasional changelog notes on new prompts and image pipelines.
               </p>
-              <div className="flex items-center gap-2 pt-4">
+              <form onSubmit={handleSubscribe} className="mt-4 flex gap-2">
                 <input
-                  className="border border-gray-500/30 placeholder-gray-500 focus:ring-2 ring-indigo-600 outline-none w-full max-w-64 h-9 rounded px-2"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="h-9 w-full max-w-56 rounded-md border border-[#D4D0C7] bg-white px-3 text-sm text-[#161615] placeholder-[#8A877F] outline-none focus:border-[#14532D]"
                   type="email"
-                  placeholder="Enter your email"
+                  placeholder="you@domain.com"
+                  required
                 />
-                <button className="bg-primary w-24 h-9 text-white rounded cursor-pointer">
-                  Subscribe
+                <button
+                  type="submit"
+                  className="h-9 rounded-md bg-[#14532D] px-4 text-sm font-medium text-white transition hover:bg-[#0F3F22] cursor-pointer"
+                >
+                  Join
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         </div>
+
+        <p className="pt-6 text-xs text-[#6E6B63]">
+          © {new Date().getFullYear()} QuickAI · Built by Roshan Kumar
+          Chellagonda
+        </p>
       </div>
-      <p className="pt-4 text-center text-xs md:text-sm pb-5">
-        Copyright 2026 © <a href="#">QuickAi</a>. All
-        Right Reserved.
-      </p>
     </footer>
   );
 };

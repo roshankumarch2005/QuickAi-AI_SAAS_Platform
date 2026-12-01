@@ -13,15 +13,16 @@ import {
 import { NavLink } from "react-router-dom";
 
 const navItems = [
-  { to: "/ai", lable: "Dashboard", Icon: House },
-  { to: "/ai/review-resume", lable: "Review Resume", Icon: FileText },
-  { to: "/ai/write-article", lable: "Write Article", Icon: SquarePen },
-  { to: "/ai/blog-titles", lable: "Blog Titles", Icon: Hash },
-  { to: "/ai/generate-images", lable: "Generate Images", Icon: Image },
-  { to: "/ai/remove-background", lable: "Remove Background", Icon: Eraser },
-  { to: "/ai/remove-object", lable: "Remove Object", Icon: Scissors },
-  { to: "/ai/community", lable: "Community", Icon: Users },
+  { to: "/ai", label: "Dashboard", Icon: House },
+  { to: "/ai/review-resume", label: "Review Resume", Icon: FileText },
+  { to: "/ai/write-article", label: "Write Article", Icon: SquarePen },
+  { to: "/ai/blog-titles", label: "Blog Titles", Icon: Hash },
+  { to: "/ai/generate-images", label: "Generate Images", Icon: Image },
+  { to: "/ai/remove-background", label: "Remove Background", Icon: Eraser },
+  { to: "/ai/remove-object", label: "Remove Object", Icon: Scissors },
+  { to: "/ai/community", label: "Community", Icon: Users },
 ];
+
 const Sidebar = ({ sidebar, setSidebar }) => {
   const { user } = useUser();
   const { signOut, openUserProfile } = useClerk();
@@ -29,68 +30,84 @@ const Sidebar = ({ sidebar, setSidebar }) => {
   if (!user) return null;
 
   return (
-    <div
-      className={`w-60 bg-white  border-r border-gray-200 flex flex-col justify-between items-center max-sm:absolute top-14 bottom-0 z-20 ${sidebar ? "translate-x-0" : "max-sm:-translate-x-full"} transition-all duration-300 ease-in-out `}
+    <aside
+      className={`z-20 flex w-60 flex-col justify-between border-r border-[#E5E2DC] bg-[#F4F2ED] transition-all duration-300 ease-in-out max-sm:absolute max-sm:top-14 max-sm:bottom-0 ${
+        sidebar ? "translate-x-0" : "max-sm:-translate-x-full"
+      }`}
     >
-      <div className=" my-7 w-full ">
-        <img
-          src={user.imageUrl}
-          alt="User avatar"
-          className="w-13 rounded-full mx-auto"
-        />
-        <h1 className="mt-1 text-center">{user.fullName}</h1>
-        <div className="px-6 mt-5 text-sm text-gray-600 font-medium">
-          {navItems.map(({ to, lable, Icon }) => (
+      <div className="w-full py-5">
+        <div className="px-4 pb-4">
+          <div className="flex items-center gap-3 rounded-md border border-[#E2DFD7] bg-white px-3 py-2.5">
+            <img
+              src={user.imageUrl}
+              alt={user.fullName || "User avatar"}
+              className="h-9 w-9 rounded-md object-cover"
+            />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-[#161615]">
+                {user.fullName}
+              </p>
+              <p className="font-mono-label text-[11px] text-[#5C5A54]">
+                <Show when={{ plan: "premium" }} fallback={<span>Free Tier</span>}>
+                  Pro Plan
+                </Show>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="font-mono-label px-5 pb-2 text-[10px] uppercase tracking-wider text-[#7A776F]">
+          Workspace
+        </p>
+
+        <nav className="space-y-1 px-3 text-sm font-medium text-[#4C4A44]">
+          {navItems.map(({ to, label, Icon }) => (
             <NavLink
               key={to}
               to={to}
               end={to === "/ai"}
               onClick={() => setSidebar(false)}
               className={({ isActive }) =>
-                `px-3.5 py-2.5 flex items-center gap-3 rounded 
-              ${
-                isActive
-                  ? "bg-gradient-to-r from-[#3C81F6] to-[#9234EA] text-white"
-                  : ""
-              }`
+                `flex items-center gap-3 rounded-md px-3 py-2 transition ${
+                  isActive
+                    ? "border border-[#D6D2C9] bg-white font-semibold text-[#14532D] shadow-2xs"
+                    : "border border-transparent hover:bg-[#EAE7DF] hover:text-[#161615]"
+                }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <Icon className={`w-4 h-4 ${isActive ? "text-white" : ""}`} />
-                  {lable}
+                  <Icon
+                    className={`h-4 w-4 ${
+                      isActive ? "text-[#14532D]" : "text-[#6E6B63]"
+                    }`}
+                  />
+                  <span>{label}</span>
                 </>
               )}
             </NavLink>
           ))}
-        </div>
+        </nav>
       </div>
-      <div className="w-full border-t border-gray-200 p-4 px-7 flex items-center justify-between">
-        <div
+
+      <div className="flex w-full items-center justify-between border-t border-[#E5E2DC] px-4 py-3.5">
+        <button
+          type="button"
           onClick={openUserProfile}
-          className="flex gap-2 items-center cursor-pointer"
+          className="text-left text-xs font-medium text-[#4C4A44] hover:text-[#161615] cursor-pointer"
         >
-          <img
-            src={user.imageUrl}
-            className="w-8 rounded-full"
-            alt="user-img"
-          />
-          <div>
-            <h1 className="text-sm font-medium">{user.fullName}</h1>
-            <p className="text-xs text-gray-500">
-              <Show when={{ plan: "premium" }} fallback={<span>Free</span>}>
-                Premium
-              </Show>{" "}
-              Plan
-            </p>
-          </div>
-        </div>
-        <LogOut
+          Account &amp; Billing
+        </button>
+        <button
+          type="button"
           onClick={signOut}
-          className="w-4.5 text-gray-400 hover:text-black transition cursor-pointer"
-        />
+          aria-label="Sign out"
+          className="rounded p-1.5 text-[#6E6B63] transition hover:bg-[#EAE7DF] hover:text-[#161615] cursor-pointer"
+        >
+          <LogOut className="h-4 w-4" />
+        </button>
       </div>
-    </div>
+    </aside>
   );
 };
 

@@ -1,57 +1,65 @@
-import { assets, dummyTestimonialData } from "../assets/assets";
+import { Star } from "lucide-react";
+import { dummyTestimonialData } from "../assets/assets";
 
 const Testimonial = () => {
   return (
-    <div className="px-4 sm:px-20 xl:px-32 py-10">
-      <div className="text-center">
-        <h2 className="text-slate-700 text-[42px] font-semibold">
-          Loved by Creators
-        </h2>
-        <p className="text-gray-500 max-w-lg mx-auto">
-          Don't just take our word for it. Here's what our users are saying.
-        </p>
-      </div>
-      <div className="flex flex-wrap mt-10 justify-center">
-        {dummyTestimonialData.map((testimonial, index) => (
-          <div
-            key={index}
-            className="p-8 m-4 max-w-xs rounded-lg bg-[#FDFDFE] shadow-lg border border-gray-100 hover:-translate-y-1 transition duration-300 cursor-pointer"
-          >
-            <div className="flex items-center gap-1">
-              {Array(5)
-                .fill(0)
-                .map((_, index) => (
-                  <img
-                    key={index}
-                    src={ 
-                      index < testimonial.rating
-                        ? assets.star_icon
-                        : assets.star_dull_icon
-                    }
-                    className="w-4 h-4"
-                    alt="star"
-                  />
-                ))}
-            </div>
-            <p className="text-gray-500 text-sm my-5">
-              "{testimonial.content}"
-            </p>
-            <hr className="mb-5 border-gray-300" />
-            <div className="flex items-center gap-4">
-              <img
-                src={testimonial.image}
-                className="w-12 object-contain rounded-full"
-                alt={testimonial.name}
-              />
-              <div className="text-sm text-gray-600">
-                <h3 className="font-medium">{testimonial.name}</h3>
-                <p className="text-xs text-gray-500">{testimonial.title}</p>
+    <section
+      id="feedback"
+      className="border-y border-[#E5E2DC] bg-[#F4F2ED] py-16"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="max-w-xl">
+          <p className="font-mono-label text-xs uppercase tracking-wider text-[#14532D]">
+            Early Feedback
+          </p>
+          <h2 className="font-serif-display mt-2 text-3xl text-[#161615] sm:text-4xl">
+            Built for practical daily workflows.
+          </h2>
+        </div>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {dummyTestimonialData.map((testimonial) => (
+            <div
+              key={testimonial.name}
+              className="flex flex-col justify-between rounded-lg border border-[#DCD8CF] bg-white p-6"
+            >
+              <div>
+                <div className="flex items-center gap-1">
+                  {Array(5)
+                    .fill(0)
+                    .map((_, idx) => (
+                      <Star
+                        key={idx}
+                        className={`h-4 w-4 ${
+                          idx < testimonial.rating
+                            ? "fill-[#B45309] text-[#B45309]"
+                            : "text-[#DCD8CF]"
+                        }`}
+                      />
+                    ))}
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-[#3D3B37]">
+                  &ldquo;{testimonial.content}&rdquo;
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center gap-3 border-t border-[#EFECE6] pt-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#14532D] text-xs font-semibold text-white">
+                  {testimonial.initials}
+                </div>
+                <div>
+                  <h3 className="text-sm font-semibold text-[#161615]">
+                    {testimonial.name}
+                  </h3>
+                  <p className="text-xs text-[#5C5A54]">{testimonial.title}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
+
 export default Testimonial;

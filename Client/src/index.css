@@ -1,28 +1,83 @@
-@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
 * {
-  font-family: "Outfit", sans-serif;
-}
-@theme {
-  --color-primary: #5044e5;
-}
-.reset-tw,
-.reset-tw * {
-  all: revert !important;
-}
-.cl-drawerRoot{
-  z-index: 10;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.animate-marquee {
-  width: max-content;
-  animation: marquee 30s linear infinite;
+@theme {
+  --color-primary: #14532d;
+  --color-paper: #faf9f6;
+  --color-ink: #161615;
+}
+
+body {
+  background-color: #faf9f6;
+  color: #161615;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.reset-tw {
+  color: #2f2e2b;
+  line-height: 1.7;
+}
+
+.reset-tw h1,
+.reset-tw h2,
+.reset-tw h3 {
+  color: #161615;
+  font-weight: 600;
+  margin-top: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.reset-tw h1 {
+  font-size: 1.25rem;
+}
+
+.reset-tw h2 {
+  font-size: 1.1rem;
+}
+
+.reset-tw h3 {
+  font-size: 1rem;
+}
+
+.reset-tw p {
+  margin-bottom: 0.75rem;
+}
+
+.reset-tw ul,
+.reset-tw ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.reset-tw ul {
+  list-style-type: disc;
+}
+
+.reset-tw ol {
+  list-style-type: decimal;
+}
+
+.reset-tw li {
+  margin-bottom: 0.3rem;
+}
+
+.reset-tw strong {
+  color: #161615;
+  font-weight: 600;
+}
+
+.cl-drawerRoot {
+  z-index: 30;
 }

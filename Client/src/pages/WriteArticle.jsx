@@ -1,20 +1,21 @@
-import { Edit, Sparkles } from "lucide-react";
+import { Edit, SquarePen } from "lucide-react";
 import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "@clerk/react";
 import toast from "react-hot-toast";
 import Markdown from "react-markdown";
+import CopyButton from "../components/CopyButton";
 
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
+const ARTICLE_LENGTHS = [
+  { length: 800, min: 500, max: 800, text: "Short (500–800 words)" },
+  { length: 1200, min: 800, max: 1200, text: "Medium (800–1200 words)" },
+  { length: 1600, min: 1200, max: 1600, text: "Long (1200+ words)" },
+];
+
 const WriteArticle = () => {
-  const articleLength = [
-    { length: 800, min: 500, max: 800, text: "Short (500-800 words)" },
-    { length: 1200, min: 800, max: 1200, text: "Medium (800-1200 words)" },
-    { length: 1600, min: 1200, max: 1600, text: "Long (1200+ words)" },
-  ];
-  // State Variables
-  const [selectedLength, setSelectedLength] = useState(articleLength[0]);
+  const [selectedLength, setSelectedLength] = useState(ARTICLE_LENGTHS[0]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [content, setContent] = useState("");
@@ -27,22 +28,17 @@ const WriteArticle = () => {
       setLoading(true);
       const prompt = `Write a complete article about "${input}". 
       Requirements:
-      - The article must be exactly between ${selectedLength.min} to ${selectedLength.max} words
+      - The article must be between ${selectedLength.min} to ${selectedLength.max} words
       - Write the full article from introduction to conclusion
       - Do not cut off mid sentence
       - Complete the article fully
       - Use simple clear sentences`;
-      // 🌟 FIXED: Formatted Axios parameters correctly & added () to getToken
+
       const token = await getToken();
       const { data } = await axios.post(
         "/api/ai/generate-article",
-        {
-          prompt,
-          length: selectedLength.length,
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        },
+        { prompt, length: selectedLength.length },
+        { headers: { Authorization: `Bearer ${token}` } },
       );
 
       if (data.success) {
@@ -58,76 +54,76 @@ const WriteArticle = () => {
   };
 
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
-      {/* Left col */}
+    <div className="flex h-full flex-wrap items-start gap-5 overflow-y-scroll p-6 text-[#161615]">
       <form
         onSubmit={onSubmitHandler}
-        className="w-full max-w-lg p-4 bg-white rounded-lg border border-gray-200"
+        className="w-full max-w-lg rounded-md border border-[#E5E2DC] bg-white p-5"
       >
-        <div className="flex items-center gap-3">
-          <Sparkles className="w-6 text-[#4A7AFF]" />
-          <h1 className="text-xl font-semibold">Article Configuration</h1>
+        <div className="flex items-center gap-2.5 border-b border-[#EEECE6] pb-3.5">
+          <SquarePen className="h-5 w-5 text-[#14532D]" />
+          <h1 className="text-lg font-semibold">Article Writer</h1>
         </div>
-        <p className="mt-6 text-sm font-medium">Article Topic</p>
 
+        <label className="mt-5 block text-sm font-medium text-[#3D3B37]">
+          Article Topic
+        </label>
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
           type="text"
-          className="w-full p-2 px-3 mt-2 outline-none text-sm rounded-md border border-gray-300"
-          placeholder="The future of artificial intelligence is..."
+          className="mt-2 w-full rounded-md border border-[#D4D0C7] bg-[#FAF9F6] px-3 py-2 text-sm outline-none focus:border-[#14532D] focus:bg-white"
+          placeholder="e.g., Latency trade-offs in edge AI inference..."
           required
         />
-        <p className="mt-4 text-sm font-medium">Article Length</p>
 
-        <div className="mt-3 flex gap-3 flex-wrap sm:max-w-9/11">
-          {articleLength.map((item, index) => (
-            <span
+        <p className="mt-5 text-sm font-medium text-[#3D3B37]">Target Length</p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {ARTICLE_LENGTHS.map((item) => (
+            <button
+              type="button"
+              key={item.text}
               onClick={() => setSelectedLength(item)}
-              className={`text-xs px-4 py-1 border rounded-full cursor-pointer transition-all ${
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 selectedLength.text === item.text
-                  ? "bg-blue-50 text-blue-700 border-blue-200"
-                  : "text-gray-500 border-gray-200"
+                  ? "border-[#14532D] bg-[#EDF5F0] text-[#14532D]"
+                  : "border-[#E5E2DC] bg-white text-[#5C5A54] hover:border-[#161615]"
               }`}
-              key={index}
             >
               {item.text}
-            </span>
+            </button>
           ))}
         </div>
-        <br />
+
         <button
           disabled={loading}
-          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#226Bff] to-[#65ADFF] text-white px-4 py-2 text-sm rounded-lg cursor-pointer disabled:opacity-50"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0F3F22] disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
-            <span className="w-4 h-4 my-1 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
           ) : (
-            <Edit className="w-5" />
+            <Edit className="h-4 w-4" />
           )}
-          Generate Articles
+          Generate Article
         </button>
       </form>
 
-      {/* Right col */}
-      <div className="w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border border-gray-200 min-h-96 max-h-[600px]">
-        <div className="flex items-center gap-3 mb-4">
-          <Edit className="w-5 h-5 text-[#4A7AFF]" />
-          <h1 className="text-xl font-semibold">Generated Articles</h1>
+      <div className="flex min-h-96 max-h-[640px] w-full max-w-xl flex-1 flex-col rounded-md border border-[#E5E2DC] bg-white p-5">
+        <div className="flex items-center justify-between border-b border-[#EEECE6] pb-3.5">
+          <div className="flex items-center gap-2">
+            <Edit className="h-4 w-4 text-[#14532D]" />
+            <h2 className="text-lg font-semibold">Draft Output</h2>
+          </div>
+          {content && <CopyButton text={content} />}
         </div>
 
-        {/* 🌟 FIXED: Wrapped conditional ternary correctly inside JSX curly brackets */}
         {!content ? (
-          <div className="flex-1 flex justify-center items-center">
-            <div className="text-sm flex flex-col items-center gap-3 text-gray-400">
-              <Edit className="w-9 h-9" />
-              <p>Enter a topic and click "Generate Article" to get Started</p>
-            </div>
+          <div className="flex flex-1 flex-col items-center justify-center gap-2.5 text-center text-sm text-[#7A776F]">
+            <Edit className="h-8 w-8 text-[#B5B1A7]" />
+            <p>Enter a topic and generate a Markdown article.</p>
           </div>
         ) : (
-          <div className="mt-3 h-full overflow-y-scroll text-sm text-slate-600 white-space-pre-line">
+          <div className="mt-4 flex-1 overflow-y-scroll text-sm">
             <div className="reset-tw">
-              {" "}
               <Markdown>{content}</Markdown>
             </div>
           </div>

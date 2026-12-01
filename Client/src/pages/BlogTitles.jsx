@@ -1,25 +1,25 @@
-import { Hash, Sparkles } from "lucide-react";
+import { Hash } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@clerk/react";
 import toast from "react-hot-toast";
 import Markdown from "react-markdown";
 import axios from "axios";
+import CopyButton from "../components/CopyButton";
 
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
-const BlogTitles = () => {
-  const blogCategories = [
-    "General",
-    "Technology",
-    "Business",
-    "Health",
-    "Lifestyle",
-    "Education",
-    "Travel",
-    "Food",
-  ];
+const BLOG_CATEGORIES = [
+  "General",
+  "Technology",
+  "Business",
+  "Health",
+  "Lifestyle",
+  "Education",
+  "Travel",
+  "Food",
+];
 
-  // State Variable
+const BlogTitles = () => {
   const [selectedCategory, setSelectedCategory] = useState("General");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -47,76 +47,82 @@ Each title must be unique and engaging.`;
       }
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
-      {/* Left col */}
+    <div className="flex h-full flex-wrap items-start gap-5 overflow-y-scroll p-6 text-[#161615]">
       <form
         onSubmit={onSubmitHandler}
-        className="w-full max-w-lg p-4 bg-white rounded-lg border border-gray-200"
+        className="w-full max-w-lg rounded-md border border-[#E5E2DC] bg-white p-5"
       >
-        <div className="flex items-center gap-3">
-          <Sparkles className="w-6 text-[#8E37EB]" />
-          <h1 className="text-xl font-semibold">AI Blog Title Generator</h1>
+        <div className="flex items-center gap-2.5 border-b border-[#EEECE6] pb-3.5">
+          <Hash className="h-5 w-5 text-[#14532D]" />
+          <h1 className="text-lg font-semibold">Blog Title Generator</h1>
         </div>
-        <p className="mt-6 text-sm font-medium">Keywords</p>
 
+        <label className="mt-5 block text-sm font-medium text-[#3D3B37]">
+          Keywords
+        </label>
         <input
           value={input}
           onChange={(event) => setInput(event.target.value)}
           type="text"
-          className="w-full p-2 px-3 mt-2 outline-none text-sm rounded-md border border-gray-300"
-          placeholder="The future of artificial intelligence is..."
+          className="mt-2 w-full rounded-md border border-[#D4D0C7] bg-[#FAF9F6] px-3 py-2 text-sm outline-none focus:border-[#14532D] focus:bg-white"
+          placeholder="e.g., PostgreSQL indexing strategies..."
           required
         />
-        <p className="mt-4 text-sm font-medium">Category</p>
 
-        <div className="mt-3   flex gap-3 flex-wrap sm:max-w-9/11">
-          {blogCategories.map((item) => (
-            <span
-              onClick={() => {
-                setSelectedCategory(item);
-              }}
-              className={`text-xs px-4 py-1 border rounded-full cursor-pointer ${selectedCategory === item ? "bg-purple-50 text-purple-700" : "text-gray-500 border-gray-200"}`}
+        <p className="mt-5 text-sm font-medium text-[#3D3B37]">Category</p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          {BLOG_CATEGORIES.map((item) => (
+            <button
+              type="button"
               key={item}
+              onClick={() => setSelectedCategory(item)}
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
+                selectedCategory === item
+                  ? "border-[#14532D] bg-[#EDF5F0] text-[#14532D]"
+                  : "border-[#E5E2DC] bg-white text-[#5C5A54] hover:border-[#161615]"
+              }`}
             >
               {item}
-            </span>
+            </button>
           ))}
         </div>
-        <br />
+
         <button
           disabled={loading}
-          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#C341F6] to-[#8E37EB] text-white px-4 py-2 text-sm rounded-lg cursor-pointer"
+          className="mt-6 flex w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0F3F22] disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
-            <span className="w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin"></span>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
           ) : (
-            <Hash className="w-5 " />
+            <Hash className="h-4 w-4" />
           )}
-          Generate Title
+          Generate Titles
         </button>
       </form>
 
-      {/* Right col */}
-      <div className="w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border border-gray-200 min-h-96 ">
-        <div className="flex items-center gap-3">
-          <Hash className="w-5 h-5 text-[#8E37EB]" />
-          <h1 className="text-xl font-semibold">Generated Titles</h1>
+      <div className="flex min-h-96 max-h-[640px] w-full max-w-xl flex-1 flex-col rounded-md border border-[#E5E2DC] bg-white p-5">
+        <div className="flex items-center justify-between border-b border-[#EEECE6] pb-3.5">
+          <div className="flex items-center gap-2">
+            <Hash className="h-4 w-4 text-[#14532D]" />
+            <h2 className="text-lg font-semibold">Generated Titles</h2>
+          </div>
+          {content && <CopyButton text={content} />}
         </div>
+
         {!content ? (
-          <div className="flex-1 flex justify-center items-center">
-            <div className="text-sm flex flex-col items-center gap-3 text-gray-400">
-              <Hash className="w-9 h-9" />
-              <p>Enter a topic and click "Generate Title" to get Started</p>
-            </div>
+          <div className="flex flex-1 flex-col items-center justify-center gap-2.5 text-center text-sm text-[#7A776F]">
+            <Hash className="h-8 w-8 text-[#B5B1A7]" />
+            <p>Pick a category and topic to generate 10 headline options.</p>
           </div>
         ) : (
-          <div className="mt-3 h-full overflow-y-scroll text-sm text-slate-600 white-space-pre-line">
+          <div className="mt-4 flex-1 overflow-y-scroll text-sm">
             <div className="reset-tw">
-              {" "}
               <Markdown>{content}</Markdown>
             </div>
           </div>

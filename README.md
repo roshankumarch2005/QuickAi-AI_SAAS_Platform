@@ -1,35 +1,23 @@
-# Quick AI — Full Stack AI SaaS Application
+# QuickAI — Full-Stack AI Content & Media Workspace
 
-A fully functional AI SaaS application built with the PERN stack 
-featuring subscription billing and 6 AI-powered tools.
+A full-stack AI SaaS application built with the PERN stack featuring Clerk subscription billing, PostgreSQL creation history with prompt filtering, and 6 AI/media tools.
 
-## 🚀 Live Link
-[Quick AI](https://quick-ai-ai-saas-platform-sigma.vercel.app/)
+## Live Deployment
+- **Frontend (Vercel)**: [https://quick-ai-ai-saas-platform-sigma.vercel.app/](https://quick-ai-ai-saas-platform-sigma.vercel.app/)
+- **Backend (Render)**: [https://quickai-ai-saas-platform.onrender.com/](https://quickai-ai-saas-platform.onrender.com/)
+- **Walkthrough Video**: [Google Drive Demo](https://drive.google.com/file/d/1b9ks3cvVoc_RcXoMTZR_rq5RePlqJDUi/view?usp=sharing)
 
-## 🎬 Demo Video
-[Watch here](https://drive.google.com/file/d/1b9ks3cvVoc_RcXoMTZR_rq5RePlqJDUi/view?usp=sharing/)
+## Features
+- **Resume Reviewer** — PDF text extraction (`pdf-parse`) + structured ATS scoring and recommendations via Gemini
+- **Article Writer** — Long-form Markdown drafting with configurable target length and clipboard export
+- **Blog Title Generator** — Category-targeted headline generation
+- **Image Generator** — Text-to-image synthesis via Clipdrop API stored on Cloudinary
+- **Background & Object Removal** — Server-side image transformations via Cloudinary
+- **Workspace Dashboard & Community Gallery** — Filterable creation history stored in Neon PostgreSQL with persistent likes
 
-## 📸 Screenshots
-
-### 🏠 Landing Page
-![Landing Page](./Client/public/screenshots/landing.png)
-
-### 📊 Dashboard
-![Dashboard](./Client/public/screenshots/dashboard.png)
-
-## ✨ AI Features
-- 📄 Resume Analyzer — Upload resume and get detailed AI feedback
-- 📝 Article Generator — Generate full articles by topic and length
-- 🎨 Image Generator — Generate images by description and style
-- 🖼️ Background Remover — Remove background from any image using AI
-- 🧹 Object Remover — Remove any object from image using AI
-- 📰 Blog Title Generator — Generate 10 catchy blog titles by keyword
-
-## 🛠️ Tech Stack
-- **Frontend** — React + Vite + Tailwind CSS v4
-- **Backend** — Node.js + Express.js
-- **Database** — PostgreSQL (Neon Serverless)
-- **Auth & Billing** — Clerk (Authentication + Subscription Plans)
-- **AI APIs** — Gemini AI + Clipdrop API
-- **Storage** — Cloudinary
-- **Deployment** — Vercel (Frontend) + Render (Backend)
+## Tech Stack
+- **Frontend**: React 19, Vite, Tailwind CSS v4, Lucide Icons
+- **Backend**: Node.js, Express 5
+- **Database**: PostgreSQL (Neon Serverless)
+- **Auth & Billing**: Clerk (`@clerk/react`, `@clerk/express`)
+- **AI & Media**: Gemini API (via OpenAI-compatible SDK), Clipdrop API, Cloudinary, `pdf-parse`

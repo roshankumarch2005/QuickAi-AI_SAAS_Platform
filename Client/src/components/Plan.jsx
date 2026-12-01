@@ -1,18 +1,25 @@
 import { PricingTable } from "@clerk/react";
+
 const Plan = () => {
   return (
-    <div className="max-w-2xl mx-auto z-20 my-10 ">
+    <section id="pricing" className="mx-auto max-w-4xl px-4 py-16 sm:px-8">
       <div className="text-center">
-        <h1 className="text-slate-700 text-[42px] font-semibold">Choose Your Plan</h1>
-        <p className="text-gray-500 max-w-lg mx-auto">
-          Start for free and scale up as you grow. Find the perfect plan for
-          your content creation needs.
+        <p className="font-mono-label text-xs uppercase tracking-wider text-[#14532D]">
+          Plans
+        </p>
+        <h2 className="font-serif-display mt-2 text-3xl text-[#161615] sm:text-4xl">
+          Start free, upgrade when you need media tools.
+        </h2>
+        <p className="mx-auto mt-2 max-w-lg text-sm text-[#5C5A54]">
+          Article and blog title generation include a free allowance; image
+          generation, background/object removal, and PDF resume review unlock on
+          the Pro plan.
         </p>
       </div>
-      <div className="mt-14 mb-4 max-sm:mx-8">
-        <PricingTable/>
+      <div className="mt-10">
+        <PricingTable />
       </div>
-    </div>
+    </section>
   );
 };
 

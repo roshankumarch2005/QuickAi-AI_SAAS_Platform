@@ -1,9 +1,11 @@
-import { Sparkles, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "@clerk/react";
 import toast from "react-hot-toast";
 import axios from "axios";
 import Markdown from "react-markdown";
+import CopyButton from "../components/CopyButton";
+
 axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 
 const ReviewResume = () => {
@@ -17,11 +19,9 @@ const ReviewResume = () => {
     event.preventDefault();
     try {
       setLoading(true);
-
       const formData = new FormData();
       formData.append("resume", input);
 
-      // Api call
       const { data } = await axios.post("/api/ai/resume-review", formData, {
         headers: { Authorization: `Bearer ${await getToken()}` },
       });
@@ -33,61 +33,66 @@ const ReviewResume = () => {
       }
     } catch (error) {
       toast.error(error.message);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
+
   return (
-    <div className="h-full overflow-y-scroll p-6 flex items-start flex-wrap gap-4 text-slate-700">
-      {/* Left col */}
+    <div className="flex h-full flex-wrap items-start gap-5 overflow-y-scroll p-6 text-[#161615]">
       <form
         onSubmit={onSubmitHandler}
-        className="w-full max-w-lg p-4 bg-white rounded-lg border border-gray-200"
+        className="w-full max-w-lg rounded-md border border-[#E5E2DC] bg-white p-5"
       >
-        <div className="flex items-center gap-3">
-          <Sparkles className="w-6 text-[#00DA83]" />
-          <h1 className="text-xl font-semibold">Resume Reviewer</h1>
+        <div className="flex items-center gap-2.5 border-b border-[#EEECE6] pb-3.5">
+          <FileText className="h-5 w-5 text-[#14532D]" />
+          <h1 className="text-lg font-semibold">Resume Reviewer</h1>
         </div>
-        <p className="mt-6 text-sm font-medium">Upload Resume</p>
 
+        <label className="mt-5 block text-sm font-medium text-[#3D3B37]">
+          Upload PDF Resume
+        </label>
         <input
           accept="application/pdf"
           onChange={(event) => setInput(event.target.files[0])}
           type="file"
-          className="w-full p-2 px-3 mt-2 outline-none text-sm rounded-md border border-gray-300 text-gray-600"
+          className="mt-2 w-full rounded-md border border-[#D4D0C7] bg-[#FAF9F6] px-3 py-2 text-sm text-[#4C4A44] outline-none focus:border-[#14532D]"
           required
         />
-        <p className="mt-1 mb-6 text-xs text-gray-500 font-light">
-          Supports PDF resume only.
+        <p className="mt-1.5 mb-6 text-xs text-[#6E6B63]">
+          PDF format up to 5MB. Extracts text via pdf-parse and generates ATS
+          recommendations.
         </p>
 
         <button
           disabled={loading}
-          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#00DA83] to-[#009BB3] text-white px-4 py-2 text-sm rounded-lg cursor-pointer disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-md bg-[#14532D] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#0F3F22] disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
-            <span className="w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin"></span>
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
           ) : (
-            <FileText className="w-5 " />
+            <FileText className="h-4 w-4" />
           )}
           Review Resume
         </button>
       </form>
 
-      {/* Right col */}
-      <div className="w-full max-w-lg p-4 bg-white rounded-lg flex flex-col border border-gray-200 min-h-96 max-h-[600px]">
-        <div className="flex items-center gap-3">
-          <FileText className="w-5 h-5 text-[#00DA83]" />
-          <h1 className="text-xl font-semibold">Analysis Results</h1>
+      <div className="flex min-h-96 max-h-[640px] w-full max-w-xl flex-1 flex-col rounded-md border border-[#E5E2DC] bg-white p-5">
+        <div className="flex items-center justify-between border-b border-[#EEECE6] pb-3.5">
+          <div className="flex items-center gap-2">
+            <FileText className="h-4 w-4 text-[#14532D]" />
+            <h2 className="text-lg font-semibold">ATS Analysis</h2>
+          </div>
+          {content && <CopyButton text={content} />}
         </div>
+
         {!content ? (
-          <div className="flex-1 flex justify-center items-center">
-            <div className="text-sm flex flex-col items-center gap-3 text-gray-400">
-              <FileText className="w-9 h-9" />
-              <p>Upload a resume and click "Review Resume" to get started</p>
-            </div>
+          <div className="flex flex-1 flex-col items-center justify-center gap-2.5 text-center text-sm text-[#7A776F]">
+            <FileText className="h-8 w-8 text-[#B5B1A7]" />
+            <p>Upload a PDF resume to receive structured ATS feedback.</p>
           </div>
         ) : (
-          <div className="mt-3 h-full overflow-y-scroll text-sm text-slate-600">
+          <div className="mt-4 flex-1 overflow-y-scroll text-sm">
             <div className="reset-tw">
               <Markdown>{content}</Markdown>
             </div>

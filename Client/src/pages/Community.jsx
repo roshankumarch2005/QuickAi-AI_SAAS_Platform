@@ -81,43 +81,66 @@ const Community = () => {
   }, [user, requestPublishedCreations]);
 
   return !loading ? (
-    <div className="flex-1 h-full flex flex-col gap-4 p-6">
-      Creations
-      <div className="bg-white h-full w-full rounded-xl overflow-y-scroll">
-        {creations.map((creation) => {
-          const likes = creation.likes || [];
-          const isLiked = user ? likes.includes(user.id) : false;
+    <div className="flex h-full flex-col gap-4 overflow-y-scroll p-6">
+      <div>
+        <h1 className="font-serif-display text-3xl text-[#161615]">
+          Community Gallery
+        </h1>
+        <p className="text-sm text-[#5C5A54]">
+          Public image generations shared by workspace members.
+        </p>
+      </div>
 
-          return (
-            <div
-              key={creation.id}
-              className="relative group inline-block pl-3 pt-3 w-full sm:max-w-1/2 lg:max-w-1/3"
-            >
-              <img
-                src={creation.content}
-                alt={creation.prompt || "Community AI generation"}
-                className="w-full h-full object-cover rounded-lg"
-              />
-              <div className="absolute bottom-0 top-0 right-0 left-3 flex gap-2 items-end justify-end group-hover:justify-between p-3 group-hover:bg-gradient-to-b from-transparent to-black/80 text-white rounded-lg">
-                <p className="text-sm hidden group-hover:block">
-                  {creation.prompt}
-                </p>
-                <div className="flex gap-1 items-center">
-                  <p>{likes.length}</p>
-                  <Heart
-                    onClick={() => imageLikeToggle(creation.id)}
-                    className={`min-w-5 hover:scale-110 cursor-pointer ${isLiked ? "fill-red-500 text-red-600" : "text-white"}`}
+      {creations.length === 0 ? (
+        <div className="rounded-md border border-dashed border-[#D4D0C7] bg-white p-10 text-center text-sm text-[#5C5A54]">
+          No public generations published yet.
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {creations.map((creation) => {
+            const likes = creation.likes || [];
+            const isLiked = user ? likes.includes(user.id) : false;
+
+            return (
+              <div
+                key={creation.id}
+                className="group overflow-hidden rounded-md border border-[#E5E2DC] bg-white"
+              >
+                <div className="aspect-square overflow-hidden bg-[#F4F2ED]">
+                  <img
+                    src={creation.content}
+                    alt={creation.prompt || "Community AI generation"}
+                    className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
+                <div className="flex items-center justify-between gap-3 border-t border-[#EEECE6] p-3">
+                  <p className="line-clamp-2 text-xs text-[#4C4A44]">
+                    {creation.prompt}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => imageLikeToggle(creation.id)}
+                    className="flex shrink-0 items-center gap-1 rounded border border-[#E5E2DC] px-2 py-1 text-xs font-medium text-[#161615] transition hover:border-[#14532D] cursor-pointer"
+                  >
+                    <Heart
+                      className={`h-3.5 w-3.5 ${
+                        isLiked
+                          ? "fill-[#DC2626] text-[#DC2626]"
+                          : "text-[#6E6B63]"
+                      }`}
+                    />
+                    <span>{likes.length}</span>
+                  </button>
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   ) : (
-    <div className="flex justify-center items-center h-full">
-      <span className="w-10 h-10 my-1 rounded-full border-3 border-primary border-t-transparent animate-spin"></span>
+    <div className="flex h-full items-center justify-center">
+      <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#14532D] border-t-transparent" />
     </div>
   );
 };
