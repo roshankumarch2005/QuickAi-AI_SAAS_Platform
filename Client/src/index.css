@@ -6,14 +6,14 @@
 }
 
 @theme {
-  --color-primary: #14532d;
-  --color-paper: #faf9f6;
-  --color-ink: #161615;
+  --color-primary: #18181b;
+  --color-paper: #faf9f7;
+  --color-ink: #18181b;
 }
 
 body {
-  background-color: #faf9f6;
-  color: #161615;
+  background-color: #faf9f7;
+  color: #18181b;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -13,7 +13,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t border-[#E5E2DC] bg-[#F4F2ED] text-[#5C5A54]">
+    <footer className="border-t border-[#E5E2DC] bg-[#F3F1ED] text-[#5C5A54]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-8">
         <div className="flex flex-col justify-between gap-10 border-b border-[#DCD8CF] pb-8 md:flex-row">
           <div className="max-w-sm">
@@ -26,20 +26,20 @@ const Footer = () => {
 
           <div className="flex flex-col gap-10 sm:flex-row sm:gap-16">
             <div>
-              <h3 className="text-sm font-semibold text-[#161615]">Workspace</h3>
+              <h3 className="text-sm font-semibold text-[#18181B]">Workspace</h3>
               <ul className="mt-3 space-y-2 text-sm">
                 <li>
-                  <a href="#tools" className="hover:text-[#161615]">
+                  <a href="#tools" className="hover:text-[#18181B]">
                     Tools
                   </a>
                 </li>
                 <li>
-                  <a href="#feedback" className="hover:text-[#161615]">
+                  <a href="#feedback" className="hover:text-[#18181B]">
                     Feedback
                   </a>
                 </li>
                 <li>
-                  <a href="#pricing" className="hover:text-[#161615]">
+                  <a href="#pricing" className="hover:text-[#18181B]">
                     Pricing
                   </a>
                 </li>
@@ -47,7 +47,7 @@ const Footer = () => {
             </div>
 
             <div>
-              <h3 className="text-sm font-semibold text-[#161615]">
+              <h3 className="text-sm font-semibold text-[#18181B]">
                 Product Updates
               </h3>
               <p className="mt-2 max-w-xs text-sm">
@@ -57,14 +57,14 @@ const Footer = () => {
                 <input
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-9 w-full max-w-56 rounded-md border border-[#D4D0C7] bg-white px-3 text-sm text-[#161615] placeholder-[#8A877F] outline-none focus:border-[#14532D]"
+                  className="h-9 w-full max-w-56 rounded-md border border-[#D4D0C7] bg-white px-3 text-sm text-[#18181B] placeholder-[#8A877F] outline-none focus:border-[#18181B]"
                   type="email"
                   placeholder="you@domain.com"
                   required
                 />
                 <button
                   type="submit"
-                  className="h-9 rounded-md bg-[#14532D] px-4 text-sm font-medium text-white transition hover:bg-[#0F3F22] cursor-pointer"
+                  className="h-9 rounded-md bg-[#18181B] px-4 text-sm font-medium text-white transition hover:bg-[#27272A] cursor-pointer"
                 >
                   Join
                 </button>

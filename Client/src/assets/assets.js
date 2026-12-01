@@ -19,7 +19,7 @@ export const AiToolsData = [
     description:
       "Extract text from PDF resumes and get structured ATS scoring, gap analysis, and actionable bullet feedback.",
     Icon: FileText,
-    accent: "#14532D",
+    accent: "#B45309",
     path: "/ai/review-resume",
   },
   {
@@ -28,7 +28,7 @@ export const AiToolsData = [
     description:
       "Draft long-form articles tailored to target word counts with clean Markdown formatting ready to publish.",
     Icon: SquarePen,
-    accent: "#1E3A8A",
+    accent: "#18181B",
     path: "/ai/write-article",
   },
   {
@@ -37,7 +37,7 @@ export const AiToolsData = [
     description:
       "Generate ten distinct headline angles across technology, business, education, and editorial niches.",
     Icon: Hash,
-    accent: "#7C2D12",
+    accent: "#92400E",
     path: "/ai/blog-titles",
   },
   {
@@ -46,7 +46,7 @@ export const AiToolsData = [
     description:
       "Turn text prompts and style presets into high-resolution assets backed by Clipdrop and Cloudinary.",
     Icon: Image,
-    accent: "#0F766E",
+    accent: "#18181B",
     path: "/ai/generate-images",
   },
   {
@@ -55,7 +55,7 @@ export const AiToolsData = [
     description:
       "Isolate subjects from product shots or portraits cleanly using server-side Cloudinary transformations.",
     Icon: Eraser,
-    accent: "#9A3412",
+    accent: "#B45309",
     path: "/ai/remove-background",
   },
   {
@@ -64,7 +64,7 @@ export const AiToolsData = [
     description:
       "Specify any unwanted element in an uploaded photo and remove it cleanly while preserving context.",
     Icon: Scissors,
-    accent: "#374151",
+    accent: "#3F3F46",
     path: "/ai/remove-object",
   },
 ];

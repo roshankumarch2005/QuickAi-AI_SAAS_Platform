@@ -9,7 +9,7 @@ const Navbar = () => {
   const { openSignIn } = useClerk();
 
   return (
-    <header className="sticky top-0 z-20 w-full border-b border-[#E5E2DC] bg-[#FAF9F6]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-20 w-full border-b border-[#E5E2DC] bg-[#FAF9F7]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-8">
         <img
           src={assets.logo}
@@ -19,13 +19,13 @@ const Navbar = () => {
         />
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-[#5C5A54] md:flex">
-          <a href="#tools" className="transition hover:text-[#161615]">
+          <a href="#tools" className="transition hover:text-[#18181B]">
             Tools
           </a>
-          <a href="#feedback" className="transition hover:text-[#161615]">
+          <a href="#feedback" className="transition hover:text-[#18181B]">
             Reviews
           </a>
-          <a href="#pricing" className="transition hover:text-[#161615]">
+          <a href="#pricing" className="transition hover:text-[#18181B]">
             Pricing
           </a>
         </nav>
@@ -36,7 +36,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={() => navigate("/ai")}
-                className="flex items-center gap-1.5 rounded-md bg-[#14532D] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#0F3F22] cursor-pointer"
+                className="flex items-center gap-1.5 rounded-md bg-[#18181B] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#27272A] cursor-pointer"
               >
                 Open Studio <ArrowRight className="h-4 w-4" />
               </button>
@@ -46,7 +46,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={openSignIn}
-              className="flex items-center gap-2 rounded-md bg-[#14532D] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#0F3F22] cursor-pointer"
+              className="flex items-center gap-2 rounded-md bg-[#18181B] px-5 py-2 text-sm font-medium text-white transition hover:bg-[#27272A] cursor-pointer"
             >
               Sign in <ArrowRight className="h-4 w-4" />
             </button>

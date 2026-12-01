@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 38" fill="none">
-  <rect x="2" y="5" width="28" height="28" rx="6" fill="#14532D"/>
-  <path d="M10 13H22M10 19H19M10 25H16" stroke="#FAF9F6" stroke-width="2.2" stroke-linecap="round"/>
-  <circle cx="22" cy="24" r="2.2" fill="#D97706"/>
-  <text x="38" y="25" fill="#161615" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.03em">QuickAI</text>
+  <rect x="2" y="5" width="28" height="28" rx="6" fill="#18181B"/>
+  <path d="M10 13H22M10 19H19M10 25H16" stroke="#FAF9F7" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="22" cy="24" r="2.3" fill="#D97706"/>
+  <text x="38" y="25" fill="#18181B" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.03em">QuickAI</text>
 </svg>

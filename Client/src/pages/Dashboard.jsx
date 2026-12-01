@@ -70,7 +70,7 @@ const Dashboard = () => {
   return (
     <div className="h-full overflow-y-scroll p-6">
       <div className="mb-6">
-        <h1 className="font-serif-display text-3xl text-[#161615]">
+        <h1 className="font-serif-display text-3xl text-[#18181B]">
           Workspace Overview
         </h1>
         <p className="text-sm text-[#5C5A54]">
@@ -83,11 +83,11 @@ const Dashboard = () => {
         <div className="flex items-center justify-between rounded-md border border-[#E5E2DC] bg-white px-5 py-4">
           <div>
             <p className="text-xs font-medium text-[#5C5A54]">Total Outputs</p>
-            <p className="mt-1 text-2xl font-semibold text-[#161615]">
+            <p className="mt-1 text-2xl font-semibold text-[#18181B]">
               {creations.length}
             </p>
           </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F6] text-[#14532D]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F7] text-[#B45309]">
             <Sparkle className="h-5 w-5" />
           </div>
         </div>
@@ -95,13 +95,13 @@ const Dashboard = () => {
         <div className="flex items-center justify-between rounded-md border border-[#E5E2DC] bg-white px-5 py-4">
           <div>
             <p className="text-xs font-medium text-[#5C5A54]">Active Plan</p>
-            <p className="mt-1 text-2xl font-semibold text-[#161615]">
+            <p className="mt-1 text-2xl font-semibold text-[#18181B]">
               <Show when={{ plan: "premium" }} fallback={<span>Free</span>}>
                 Pro
               </Show>
             </p>
           </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F6] text-[#B45309]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F7] text-[#B45309]">
             <Gem className="h-5 w-5" />
           </div>
         </div>
@@ -109,11 +109,11 @@ const Dashboard = () => {
         <div className="flex items-center justify-between rounded-md border border-[#E5E2DC] bg-white px-5 py-4">
           <div>
             <p className="text-xs font-medium text-[#5C5A54]">Modules Used</p>
-            <p className="mt-1 text-2xl font-semibold text-[#161615]">
+            <p className="mt-1 text-2xl font-semibold text-[#18181B]">
               {distinctModules}
             </p>
           </div>
-          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F6] text-[#1E3A8A]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F7] text-[#1E3A8A]">
             <Layers className="h-5 w-5" />
           </div>
         </div>
@@ -129,8 +129,8 @@ const Dashboard = () => {
               onClick={() => setActiveFilter(filter.id)}
               className={`rounded-md border px-3 py-1.5 text-xs font-medium transition cursor-pointer ${
                 activeFilter === filter.id
-                  ? "border-[#14532D] bg-[#14532D] text-white"
-                  : "border-[#E5E2DC] bg-white text-[#5C5A54] hover:border-[#161615]"
+                  ? "border-[#18181B] bg-[#18181B] text-white"
+                  : "border-[#E5E2DC] bg-white text-[#5C5A54] hover:border-[#18181B]"
               }`}
             >
               {filter.label}
@@ -145,14 +145,14 @@ const Dashboard = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Filter by prompt..."
-            className="w-full rounded-md border border-[#D4D0C7] bg-white py-1.5 pl-9 pr-3 text-sm text-[#161615] outline-none focus:border-[#14532D]"
+            className="w-full rounded-md border border-[#D4D0C7] bg-white py-1.5 pl-9 pr-3 text-sm text-[#18181B] outline-none focus:border-[#18181B]"
           />
         </div>
       </div>
 
       {loading ? (
         <div className="flex h-64 items-center justify-center">
-          <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#14532D] border-t-transparent" />
+          <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#18181B] border-t-transparent" />
         </div>
       ) : filteredCreations.length === 0 ? (
         <div className="mt-6 max-w-5xl rounded-md border border-dashed border-[#D4D0C7] bg-white p-10 text-center text-sm text-[#5C5A54]">

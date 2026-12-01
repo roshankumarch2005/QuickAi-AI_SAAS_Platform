@@ -31,7 +31,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
 
   return (
     <aside
-      className={`z-20 flex w-60 flex-col justify-between border-r border-[#E5E2DC] bg-[#F4F2ED] transition-all duration-300 ease-in-out max-sm:absolute max-sm:top-14 max-sm:bottom-0 ${
+      className={`z-20 flex w-60 flex-col justify-between border-r border-[#E5E2DC] bg-[#F3F1ED] transition-all duration-300 ease-in-out max-sm:absolute max-sm:top-14 max-sm:bottom-0 ${
         sidebar ? "translate-x-0" : "max-sm:-translate-x-full"
       }`}
     >
@@ -44,7 +44,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
               className="h-9 w-9 rounded-md object-cover"
             />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-[#161615]">
+              <p className="truncate text-sm font-semibold text-[#18181B]">
                 {user.fullName}
               </p>
               <p className="font-mono-label text-[11px] text-[#5C5A54]">
@@ -70,8 +70,8 @@ const Sidebar = ({ sidebar, setSidebar }) => {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-md px-3 py-2 transition ${
                   isActive
-                    ? "border border-[#D6D2C9] bg-white font-semibold text-[#14532D] shadow-2xs"
-                    : "border border-transparent hover:bg-[#EAE7DF] hover:text-[#161615]"
+                    ? "border border-[#D6D2C9] bg-white font-semibold text-[#B45309] shadow-2xs"
+                    : "border border-transparent hover:bg-[#EAE7DF] hover:text-[#18181B]"
                 }`
               }
             >
@@ -79,7 +79,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
                 <>
                   <Icon
                     className={`h-4 w-4 ${
-                      isActive ? "text-[#14532D]" : "text-[#6E6B63]"
+                      isActive ? "text-[#B45309]" : "text-[#6E6B63]"
                     }`}
                   />
                   <span>{label}</span>
@@ -94,7 +94,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         <button
           type="button"
           onClick={openUserProfile}
-          className="text-left text-xs font-medium text-[#4C4A44] hover:text-[#161615] cursor-pointer"
+          className="text-left text-xs font-medium text-[#4C4A44] hover:text-[#18181B] cursor-pointer"
         >
           Account &amp; Billing
         </button>
@@ -102,7 +102,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
           type="button"
           onClick={signOut}
           aria-label="Sign out"
-          className="rounded p-1.5 text-[#6E6B63] transition hover:bg-[#EAE7DF] hover:text-[#161615] cursor-pointer"
+          className="rounded p-1.5 text-[#6E6B63] transition hover:bg-[#EAE7DF] hover:text-[#18181B] cursor-pointer"
         >
           <LogOut className="h-4 w-4" />
         </button>

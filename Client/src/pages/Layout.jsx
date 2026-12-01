@@ -11,7 +11,7 @@ const Layout = () => {
   const [sidebar, setSidebar] = useState(false);
 
   return user ? (
-    <div className="flex h-screen flex-col items-start justify-start bg-[#FAF9F6]">
+    <div className="flex h-screen flex-col items-start justify-start bg-[#FAF9F7]">
       <nav className="flex min-h-14 w-full items-center justify-between border-b border-[#E5E2DC] bg-white px-4 sm:px-8">
         <div className="flex items-center gap-4">
           <img
@@ -23,7 +23,7 @@ const Layout = () => {
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="hidden items-center gap-1 rounded border border-[#E5E2DC] px-2.5 py-1 text-xs font-medium text-[#5C5A54] transition hover:border-[#161615] hover:text-[#161615] sm:inline-flex cursor-pointer"
+            className="hidden items-center gap-1 rounded border border-[#E5E2DC] px-2.5 py-1 text-xs font-medium text-[#5C5A54] transition hover:border-[#18181B] hover:text-[#18181B] sm:inline-flex cursor-pointer"
           >
             <ArrowLeft className="h-3 w-3" />
             Home
@@ -44,13 +44,13 @@ const Layout = () => {
       </nav>
       <div className="flex h-[calc(100vh-56px)] w-full flex-1">
         <Sidebar sidebar={sidebar} setSidebar={setSidebar} />
-        <div className="flex-1 overflow-hidden bg-[#FAF9F6]">
+        <div className="flex-1 overflow-hidden bg-[#FAF9F7]">
           <Outlet />
         </div>
       </div>
     </div>
   ) : (
-    <div className="flex h-screen items-center justify-center bg-[#FAF9F6]">
+    <div className="flex h-screen items-center justify-center bg-[#FAF9F7]">
       <SignIn />
     </div>
   );

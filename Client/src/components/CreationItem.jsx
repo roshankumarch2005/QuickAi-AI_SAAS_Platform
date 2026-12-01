@@ -22,14 +22,14 @@ const CreationItem = ({ item }) => {
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1">
-          <h2 className="truncate font-medium text-[#161615]">{item.prompt}</h2>
+          <h2 className="truncate font-medium text-[#18181B]">{item.prompt}</h2>
           <p className="font-mono-label mt-1 text-xs text-[#6E6B63]">
             {item.type} · {new Date(item.created_at).toLocaleDateString()}
           </p>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
-          <span className="font-mono-label rounded border border-[#CFE0D5] bg-[#EDF5F0] px-2.5 py-0.5 text-[11px] font-medium text-[#14532D]">
+          <span className="font-mono-label rounded border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-0.5 text-[11px] font-medium text-[#B45309]">
             {item.type}
           </span>
           {item.type !== "image" && (
@@ -37,10 +37,10 @@ const CreationItem = ({ item }) => {
               type="button"
               onClick={handleCopy}
               aria-label="Copy output"
-              className="rounded border border-[#E5E2DC] p-1 text-[#5C5A54] transition hover:border-[#161615] hover:text-[#161615]"
+              className="rounded border border-[#E5E2DC] p-1 text-[#5C5A54] transition hover:border-[#18181B] hover:text-[#18181B]"
             >
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-[#14532D]" />
+                <Check className="h-3.5 w-3.5 text-[#B45309]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}

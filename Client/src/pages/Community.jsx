@@ -83,7 +83,7 @@ const Community = () => {
   return !loading ? (
     <div className="flex h-full flex-col gap-4 overflow-y-scroll p-6">
       <div>
-        <h1 className="font-serif-display text-3xl text-[#161615]">
+        <h1 className="font-serif-display text-3xl text-[#18181B]">
           Community Gallery
         </h1>
         <p className="text-sm text-[#5C5A54]">
@@ -106,7 +106,7 @@ const Community = () => {
                 key={creation.id}
                 className="group overflow-hidden rounded-md border border-[#E5E2DC] bg-white"
               >
-                <div className="aspect-square overflow-hidden bg-[#F4F2ED]">
+                <div className="aspect-square overflow-hidden bg-[#F3F1ED]">
                   <img
                     src={creation.content}
                     alt={creation.prompt || "Community AI generation"}
@@ -120,7 +120,7 @@ const Community = () => {
                   <button
                     type="button"
                     onClick={() => imageLikeToggle(creation.id)}
-                    className="flex shrink-0 items-center gap-1 rounded border border-[#E5E2DC] px-2 py-1 text-xs font-medium text-[#161615] transition hover:border-[#14532D] cursor-pointer"
+                    className="flex shrink-0 items-center gap-1 rounded border border-[#E5E2DC] px-2 py-1 text-xs font-medium text-[#18181B] transition hover:border-[#18181B] cursor-pointer"
                   >
                     <Heart
                       className={`h-3.5 w-3.5 ${
@@ -140,7 +140,7 @@ const Community = () => {
     </div>
   ) : (
     <div className="flex h-full items-center justify-center">
-      <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#14532D] border-t-transparent" />
+      <span className="h-9 w-9 animate-spin rounded-full border-2 border-[#18181B] border-t-transparent" />
     </div>
   );
 };

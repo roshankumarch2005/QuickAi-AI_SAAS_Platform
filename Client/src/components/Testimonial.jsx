@@ -5,14 +5,14 @@ const Testimonial = () => {
   return (
     <section
       id="feedback"
-      className="border-y border-[#E5E2DC] bg-[#F4F2ED] py-16"
+      className="border-y border-[#E5E2DC] bg-[#F3F1ED] py-16"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <div className="max-w-xl">
-          <p className="font-mono-label text-xs uppercase tracking-wider text-[#14532D]">
+          <p className="font-mono-label text-xs uppercase tracking-wider text-[#B45309]">
             Early Feedback
           </p>
-          <h2 className="font-serif-display mt-2 text-3xl text-[#161615] sm:text-4xl">
+          <h2 className="font-serif-display mt-2 text-3xl text-[#18181B] sm:text-4xl">
             Built for practical daily workflows.
           </h2>
         </div>
@@ -44,11 +44,11 @@ const Testimonial = () => {
               </div>
 
               <div className="mt-6 flex items-center gap-3 border-t border-[#EFECE6] pt-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#14532D] text-xs font-semibold text-white">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#18181B] text-xs font-semibold text-white">
                   {testimonial.initials}
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#161615]">
+                  <h3 className="text-sm font-semibold text-[#18181B]">
                     {testimonial.name}
                   </h3>
                   <p className="text-xs text-[#5C5A54]">{testimonial.title}</p>
