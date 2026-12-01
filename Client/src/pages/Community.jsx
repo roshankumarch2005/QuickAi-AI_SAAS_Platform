@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAuth, useUser } from "@clerk/react";
 import { Heart } from "lucide-react";
 import axios from "axios";
@@ -9,18 +9,21 @@ axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 const Community = () => {
   const [creations, setCreations] = useState([]);
   const { user } = useUser();
-
   const [loading, setLoading] = useState(true);
-
   const { getToken } = useAuth();
 
-  const fetchCreations = async () => {
+  const requestPublishedCreations = useCallback(async () => {
+    const { data } = await axios.get("/api/user/get-published-creations", {
+      headers: { Authorization: `Bearer ${await getToken()}` },
+    });
+    return data;
+  }, [getToken]);
+
+  const fetchCreations = useCallback(async () => {
     try {
-      const { data } = await axios.get("/api/user/get-published-creations", {
-        headers: { Authorization: `Bearer ${await getToken()}` },
-      });
+      const data = await requestPublishedCreations();
       if (data.success) {
-        setCreations(data.creations);
+        setCreations(data.creations || []);
       } else {
         toast.error(data.message);
       }
@@ -29,7 +32,7 @@ const Community = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [requestPublishedCreations]);
 
   const imageLikeToggle = async (id) => {
     try {
@@ -51,25 +54,48 @@ const Community = () => {
     }
   };
 
-  // When the component gets loaded this function will run 1st
   useEffect(() => {
-    if (user) {
-      fetchCreations();
-    }
-  }, [user]);
+    if (!user) return;
+    let ignore = false;
+
+    const loadCreations = async () => {
+      try {
+        const data = await requestPublishedCreations();
+        if (ignore) return;
+        if (data.success) {
+          setCreations(data.creations || []);
+        } else {
+          toast.error(data.message);
+        }
+      } catch (error) {
+        if (!ignore) toast.error(error.message);
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+
+    loadCreations();
+    return () => {
+      ignore = true;
+    };
+  }, [user, requestPublishedCreations]);
+
   return !loading ? (
     <div className="flex-1 h-full flex flex-col gap-4 p-6">
       Creations
       <div className="bg-white h-full w-full rounded-xl overflow-y-scroll">
-        {creations.map((creation, index) => {
+        {creations.map((creation) => {
+          const likes = creation.likes || [];
+          const isLiked = user ? likes.includes(user.id) : false;
+
           return (
             <div
-              key={index}
+              key={creation.id}
               className="relative group inline-block pl-3 pt-3 w-full sm:max-w-1/2 lg:max-w-1/3"
             >
               <img
                 src={creation.content}
-                alt=""
+                alt={creation.prompt || "Community AI generation"}
                 className="w-full h-full object-cover rounded-lg"
               />
               <div className="absolute bottom-0 top-0 right-0 left-3 flex gap-2 items-end justify-end group-hover:justify-between p-3 group-hover:bg-gradient-to-b from-transparent to-black/80 text-white rounded-lg">
@@ -77,10 +103,10 @@ const Community = () => {
                   {creation.prompt}
                 </p>
                 <div className="flex gap-1 items-center">
-                  <p>{creation.likes.length}</p>
+                  <p>{likes.length}</p>
                   <Heart
                     onClick={() => imageLikeToggle(creation.id)}
-                    className={`min-w-5 hover:scale-110 cursor-pointer ${creation.likes.includes(user.id) ? "fill-red-500 text-red-600" : "text-white"}`}
+                    className={`min-w-5 hover:scale-110 cursor-pointer ${isLiked ? "fill-red-500 text-red-600" : "text-white"}`}
                   />
                 </div>
               </div>

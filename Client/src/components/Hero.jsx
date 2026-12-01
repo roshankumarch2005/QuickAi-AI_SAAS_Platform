@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { assets } from "../assets/assets";
 import { useClerk, useUser } from "@clerk/react";
-import { FaLinkedin } from "react-icons/fa";
+
 const Hero = () => {
   const logos = [
     "slack",
@@ -36,20 +36,16 @@ const Hero = () => {
             Start creating now
           </button>
           <button
+            type="button"
             onClick={() =>
               window.open(
                 "https://drive.google.com/file/d/1b9ks3cvVoc_RcXoMTZR_rq5RePlqJDUi/view?usp=sharing",
                 "_blank",
+                "noopener,noreferrer",
               )
             }
             className="flex items-center gap-2 bg-white px-10 py-3 rounded-lg border border-gray-300 hover:scale-102 active:scale-95 transition cursor-pointer"
           >
-            <a
-              href="https://linkedin.com"
-              rel="noopener noreferrer"
-            >
-              {/* <FaLinkedin size={24} color="#0077b5" /> */}
-            </a>
             Watch demo
           </button>
         </div>

@@ -20,13 +20,14 @@ const RemoveObject = () => {
     try {
       setLoading(true);
 
-      if (object.split(" ").length > 1) {
-        return toast("image", input);
+      const trimmedObject = object.trim();
+      if (!trimmedObject || /\s/.test(trimmedObject)) {
+        return toast.error("Please enter only a single object name");
       }
 
       const formData = new FormData();
       formData.append("image", input);
-      formData.append("object", object);
+      formData.append("object", trimmedObject);
 
       // Api call
       const { data } = await axios.post(
@@ -82,7 +83,7 @@ const RemoveObject = () => {
 
         <button
           disabled={loading}
-          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#417DF6] to-[#8E37EB] text-white px-4 py-2 text-sm rounded-lg cursor-pointer"
+          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#417DF6] to-[#8E37EB] text-white px-4 py-2 text-sm rounded-lg cursor-pointer disabled:opacity-50"
         >
           {loading ? (
             <span className="w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin"></span>

@@ -9,11 +9,11 @@ axios.defaults.baseURL = import.meta.env.VITE_BASE_URL;
 const GenerateImages = () => {
   const imageStyle = [
     "Realistic",
-    "Ghibili style",
+    "Ghibli style",
     "Anime style",
     "Cartoon style",
     "Fantasy style",
-    "Realistic style",
+    "Cyberpunk style",
     "3D style",
     "Portrait style",
   ];

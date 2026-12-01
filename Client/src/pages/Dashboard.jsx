@@ -13,29 +13,35 @@ const Dashboard = () => {
 
   const { getToken } = useAuth();
 
-  const getDashboardData = async () => {
-    try {
-      const { data } = await axios.get("/api/user/get-user-creations", {
-        headers: { Authorization: `Bearer ${await getToken()}` },
-      });
-
-      console.log(data);
-
-      if (data.success) {
-        setCreations(data.creations);
-      } else {
-        toast.error(data.message);
-      }
-    } catch (error) {
-      toast.error(error.message);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    getDashboardData();
-  }, []);
+    let ignore = false;
+
+    const loadDashboardData = async () => {
+      try {
+        const { data } = await axios.get("/api/user/get-user-creations", {
+          headers: { Authorization: `Bearer ${await getToken()}` },
+        });
+
+        if (ignore) return;
+
+        if (data.success) {
+          setCreations(data.creations || []);
+        } else {
+          toast.error(data.message);
+        }
+      } catch (error) {
+        if (!ignore) toast.error(error.message);
+      } finally {
+        if (!ignore) setLoading(false);
+      }
+    };
+
+    loadDashboardData();
+    return () => {
+      ignore = true;
+    };
+  }, [getToken]);
+
   return (
     <div className="h-full overflow-y-scroll p-6">
       <div className="flex justify-start gap-4 flex-wrap">
@@ -45,7 +51,7 @@ const Dashboard = () => {
             <p className="text-sm">Total Creations</p>
             <h1 className="text-xl font-semibold">{creations.length}</h1>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#3588F2] to-[#0BB0D7] TEXT-WHITE flex justify-center items-center">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#3588F2] to-[#0BB0D7] text-white flex justify-center items-center">
             <Sparkle className="w-5 text-white" />
           </div>
         </div>
@@ -60,7 +66,7 @@ const Dashboard = () => {
               </Show>
             </h1>
           </div>
-          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#FF61C5] to-[#9E53EE] TEXT-WHITE flex justify-center items-center">
+          <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#FF61C5] to-[#9E53EE] text-white flex justify-center items-center">
             <Gem className="w-5 text-white" />
           </div>
         </div>
@@ -73,7 +79,7 @@ const Dashboard = () => {
         </div>
       ) : (
         <div className="space-y-3">
-          <p className="mt-6 mb-4">Recent Creation</p>
+          <p className="mt-6 mb-4">Recent Creations</p>
           {creations.map((item) => (
             <CreationItem key={item.id} item={item} />
           ))}

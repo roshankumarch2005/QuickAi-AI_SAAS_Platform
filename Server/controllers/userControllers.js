@@ -2,59 +2,57 @@ import sql from "../config/db.js";
 
 export const getUserCreations = async (req, res) => {
   try {
-    const { userId } = req.auth();
-    const creations = await sql`SELECT * FROM creations WHERE user_id=${userId} ORDER BY created_at DESC`;
-    res.json({ success: "true", creations });
+    const { userId } = await req.auth();
+    const creations =
+      await sql`SELECT * FROM creations WHERE user_id = ${userId} ORDER BY created_at DESC`;
+    res.json({ success: true, creations });
   } catch (error) {
-    res.json({ success: "false", message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
 export const getPublishedCreations = async (req, res) => {
   try {
-    const creations = await sql`SELECT * FROM creations WHERE publish = true ORDER BY created_at DESC`;
-    res.json({ success: "true", creations });
+    const creations =
+      await sql`SELECT * FROM creations WHERE publish = true ORDER BY created_at DESC`;
+    res.json({ success: true, creations });
   } catch (error) {
-    res.json({ success: "false", message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
-// 🌟 FIXED: Toggle like creation
 export const toggleLikeCreation = async (req, res) => {
   try {
-    // 1. Unified naming to userId matching your other routes
-    const { userId } = req.auth(); 
+    const { userId } = await req.auth();
     const { id } = req.body;
 
-    // 2. Added WHERE clause so you only grab the specific creation
+    if (!id) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Creation ID is required" });
+    }
+
     const [creation] = await sql`SELECT * FROM creations WHERE id = ${id}`;
 
     if (!creation) {
-      return res.json({ success: "false", message: "Creation not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Creation not found" });
     }
 
-    // 3. Fallback to an empty array if likes is null/undefined in DB
-    const currentLikes = creation.likes || []; 
+    const currentLikes = creation.likes || [];
     const userIdStr = userId.toString();
-    let updatedLikes;
-    let message;
+    const hasLiked = currentLikes.includes(userIdStr);
 
-    if (currentLikes.includes(userIdStr)) {
-      // 4. Fixed filter return shorthand (removed curly braces)
-      updatedLikes = currentLikes.filter((uid) => uid !== userIdStr);
-      message = "Creation Unliked";
-    } else {
-      updatedLikes = [...currentLikes, userIdStr];
-      message = "Creation Liked"; // 5. Fixed syntax from ':' to '='
-    }
+    const updatedLikes = hasLiked
+      ? currentLikes.filter((uid) => uid !== userIdStr)
+      : [...currentLikes, userIdStr];
+    const message = hasLiked ? "Creation Unliked" : "Creation Liked";
 
-    const formattedArray=`{${updatedLikes.join(',')}`
-    
-    // 6. Simplified PostgreSQL array update using native driver array support
     await sql`UPDATE creations SET likes = ${updatedLikes} WHERE id = ${id}`;
-    
-    res.json({ success: "true", message });
+
+    res.json({ success: true, message });
   } catch (error) {
-    res.json({ success: "false", message: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };

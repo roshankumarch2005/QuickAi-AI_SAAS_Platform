@@ -60,7 +60,10 @@ const ReviewResume = () => {
           Supports PDF resume only.
         </p>
 
-        <button className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#00DA83] to-[#009BB3] text-white px-4 py-2 text-sm rounded-lg cursor-pointer">
+        <button
+          disabled={loading}
+          className="flex w-full justify-center items-center gap-2 bg-gradient-to-r from-[#00DA83] to-[#009BB3] text-white px-4 py-2 text-sm rounded-lg cursor-pointer disabled:opacity-50"
+        >
           {loading ? (
             <span className="w-4 h-4 my-1 rounded-full border-2 border-t-transparent animate-spin"></span>
           ) : (
