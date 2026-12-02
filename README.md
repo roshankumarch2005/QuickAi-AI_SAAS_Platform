@@ -5,7 +5,6 @@ A full-stack AI SaaS application built with the PERN stack featuring Clerk subsc
 ## Live Deployment
 - **Frontend (Vercel)**: [https://quick-ai-ai-saas-platform-sigma.vercel.app/](https://quick-ai-ai-saas-platform-sigma.vercel.app/)
 - **Backend (Render)**: [https://quickai-ai-saas-platform.onrender.com/](https://quickai-ai-saas-platform.onrender.com/)
-- **Walkthrough Video**: [Google Drive Demo](https://drive.google.com/file/d/1b9ks3cvVoc_RcXoMTZR_rq5RePlqJDUi/view?usp=sharing)
 
 ## Features
 - **Resume Reviewer** — PDF text extraction (`pdf-parse`) + structured ATS scoring and recommendations via Gemini

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useClerk, useUser } from "@clerk/react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const previewTabs = [
   {
@@ -75,21 +75,6 @@ const Hero = () => {
             >
               {user ? "Go to Workspace" : "Start creating"}
               <ArrowUpRight className="h-4 w-4" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                window.open(
-                  "https://drive.google.com/file/d/1b9ks3cvVoc_RcXoMTZR_rq5RePlqJDUi/view?usp=sharing",
-                  "_blank",
-                  "noopener,noreferrer",
-                )
-              }
-              className="inline-flex items-center gap-2 rounded-md border border-[#D4D0C7] bg-white px-5 py-3 text-sm font-medium text-[#18181B] transition hover:border-[#18181B] cursor-pointer"
-            >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Watch walkthrough
             </button>
           </div>
         </div>
