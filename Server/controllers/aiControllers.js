@@ -5,6 +5,14 @@ import { clerkClient } from "@clerk/express";
 import axios from "axios";
 import fs from "fs/promises";
 import { PDFParse } from "pdf-parse";
+import {
+  answerQuestionWithRag,
+  deleteRagDocumentForUser,
+  evaluateDocumentRag,
+  indexPdfBufferForUser,
+  listRagDocumentsForUser,
+  summarizeIndexedDocument,
+} from "../services/ragService.js";
 
 const AI = new OpenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -695,6 +703,162 @@ export const reviewCodeSnippet = async (req, res) => {
     });
 
     res.json({ success: true, content });
+  } catch (error) {
+    handleAiError(res, error);
+  }
+};
+
+// Index a PDF into Neon pgvector for Hybrid RAG retrieval (Pro only)
+export const indexRagDocument = async (req, res) => {
+  const docFile = req.file;
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+
+    if (!docFile) {
+      return res.json({
+        success: false,
+        message: "Please select a PDF file to index.",
+      });
+    }
+    if (docFile.size > 10 * 1024 * 1024) {
+      return res.json({
+        success: false,
+        message: "PDF size must be 10MB or less.",
+      });
+    }
+
+    const buffer = await fs.readFile(docFile.path);
+    const title = (req.body?.title || docFile.originalname || "Untitled.pdf").trim();
+    const indexed = await indexPdfBufferForUser({ userId, title, buffer });
+
+    res.json({
+      success: true,
+      document: indexed.document,
+      deduplicated: indexed.deduplicated,
+      embedMs: indexed.embedMs || 0,
+    });
+  } catch (error) {
+    handleAiError(res, error);
+  } finally {
+    await cleanupTempFile(docFile?.path);
+  }
+};
+
+export const getRagDocuments = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+    const documents = await listRagDocumentsForUser(userId);
+    res.json({ success: true, documents });
+  } catch (error) {
+    handleAiError(res, error);
+  }
+};
+
+export const removeRagDocument = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+    const ok = await deleteRagDocumentForUser({
+      userId,
+      docId: Number(req.params.id),
+    });
+    if (!ok) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Document not found." });
+    }
+    res.json({ success: true, message: "Document removed from knowledge base." });
+  } catch (error) {
+    handleAiError(res, error);
+  }
+};
+
+export const summarizeRagDocument = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+    const { docId, mode = "summary" } = req.body;
+    if (!docId) {
+      return res.json({
+        success: false,
+        message: "Select an indexed PDF document first.",
+      });
+    }
+
+    const result = await summarizeIndexedDocument({
+      userId,
+      docId: Number(docId),
+      mode,
+    });
+
+    await saveCreation({
+      userId,
+      prompt: `${result.title} (${mode})`,
+      content: result.content,
+      type: "pdf-qa",
+    });
+
+    res.json({ success: true, content: result.content, title: result.title });
+  } catch (error) {
+    handleAiError(res, error);
+  }
+};
+
+export const queryRagKnowledgeBase = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+    const { question = "", docIds = [], history = [] } = req.body;
+
+    if (!question.trim()) {
+      return res.json({
+        success: false,
+        message: "Enter a question to query the knowledge base.",
+      });
+    }
+
+    const result = await answerQuestionWithRag({
+      userId,
+      question: question.trim(),
+      docIds,
+      history,
+    });
+
+    if (!result.abstained && result.answer) {
+      await saveCreation({
+        userId,
+        prompt: `RAG Q: ${question.trim().slice(0, 90)}`,
+        content: result.answer,
+        type: "pdf-qa",
+      });
+    }
+
+    res.json({ success: true, ...result });
+  } catch (error) {
+    handleAiError(res, error);
+  }
+};
+
+export const evaluateRagPipeline = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    if (!requirePremiumPlan(req, res)) return;
+    const { docId } = req.body;
+    if (!docId) {
+      return res.json({
+        success: false,
+        message: "Select an indexed PDF document to evaluate.",
+      });
+    }
+
+    const report = await evaluateDocumentRag({
+      userId,
+      docId: Number(docId),
+    });
+
+    res.json({ success: true, report });
   } catch (error) {
     handleAiError(res, error);
   }

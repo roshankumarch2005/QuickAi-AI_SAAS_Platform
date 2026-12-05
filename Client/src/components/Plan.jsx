@@ -12,8 +12,8 @@ const Plan = () => {
         </h2>
         <p className="mx-auto mt-2 max-w-lg text-sm text-[#5C5A54]">
           Article and blog title generation include a free allowance; Career
-          Studio, PDF Q&amp;A, Code Reviewer, streaming/refine tools, and media
-          utilities unlock on the Pro plan.
+          Studio, PDF Hybrid RAG &amp; Eval, Code Reviewer, streaming/refine tools,
+          and media utilities unlock on the Pro plan.
         </p>
       </div>
       <div className="mt-10">

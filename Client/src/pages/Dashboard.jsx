@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Gem, Layers, Search, Sparkle } from "lucide-react";
+import { Database, Gem, Layers, Search, Sparkle } from "lucide-react";
 import { Show, useAuth } from "@clerk/react";
 import CreationItem from "../components/CreationItem";
 import axios from "axios";
@@ -19,6 +19,9 @@ const TYPE_FILTERS = [
 
 const Dashboard = () => {
   const [creations, setCreations] = useState([]);
+  const [ragDocCount, setRagDocCount] = useState(0);
+  const [freeUsage, setFreeUsage] = useState(0);
+  const [freeLimit, setFreeLimit] = useState(10);
   const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -38,6 +41,9 @@ const Dashboard = () => {
 
         if (data.success) {
           setCreations(data.creations || []);
+          setRagDocCount(data.ragDocCount ?? 0);
+          setFreeUsage(data.freeUsage ?? 0);
+          setFreeLimit(data.freeLimit ?? 10);
         } else {
           toast.error(data.message);
         }
@@ -119,7 +125,7 @@ const Dashboard = () => {
         </p>
       </div>
 
-      <div className="grid max-w-5xl gap-4 sm:grid-cols-3">
+      <div className="grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex items-center justify-between rounded-md border border-[#E5E2DC] bg-white px-5 py-4">
           <div>
             <p className="text-xs font-medium text-[#5C5A54]">Total Outputs</p>
@@ -155,6 +161,30 @@ const Dashboard = () => {
           </div>
           <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F7] text-[#1E3A8A]">
             <Layers className="h-5 w-5" />
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between rounded-md border border-[#E5E2DC] bg-white px-5 py-4">
+          <div>
+            <p className="text-xs font-medium text-[#5C5A54]">
+              <Show
+                when={{ plan: "premium" }}
+                fallback={<span>Free Credits Left</span>}
+              >
+                RAG Indexed PDFs
+              </Show>
+            </p>
+            <p className="mt-1 text-2xl font-semibold text-[#18181B]">
+              <Show
+                when={{ plan: "premium" }}
+                fallback={<span>{Math.max(0, freeLimit - freeUsage)} / {freeLimit}</span>}
+              >
+                {ragDocCount}
+              </Show>
+            </p>
+          </div>
+          <div className="flex h-10 w-10 items-center justify-center rounded-md border border-[#E5E2DC] bg-[#FAF9F7] text-[#B45309]">
+            <Database className="h-5 w-5" />
           </div>
         </div>
       </div>

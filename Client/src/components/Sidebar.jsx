@@ -19,7 +19,7 @@ const navItems = [
   { to: "/ai/review-resume", label: "Resume Studio", Icon: FileText, pro: true },
   { to: "/ai/write-article", label: "Write Article", Icon: SquarePen, pro: false },
   { to: "/ai/blog-titles", label: "Blog Titles", Icon: Hash, pro: false },
-  { to: "/ai/pdf-qa", label: "PDF & Notes Q&A", Icon: BookOpen, pro: true },
+  { to: "/ai/pdf-qa", label: "PDF Hybrid RAG", Icon: BookOpen, pro: true },
   { to: "/ai/code-review", label: "Code Reviewer", Icon: Code2, pro: true },
   { to: "/ai/generate-images", label: "Generate Images", Icon: Image, pro: true },
   { to: "/ai/remove-background", label: "Remove Background", Icon: Eraser, pro: true },

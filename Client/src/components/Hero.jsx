@@ -37,6 +37,17 @@ const previewTabs = [
       "Published to Community showcase with persistent like state",
     ],
   },
+  {
+    id: "rag",
+    label: "Hybrid RAG",
+    badge: "PGVECTOR + RRF + EVAL",
+    title: "Multi-PDF Knowledge Base & Eval",
+    lines: [
+      "768d gemini-embedding-001 + GIN full-text RRF fusion",
+      "Citations: [paper.pdf, p.4] | Top Sim 0.84 | DB 19ms",
+      "Benchmark: Hybrid Hit@5 100% (MRR 0.91) vs Dense 80%",
+    ],
+  },
 ];
 
 const Hero = () => {
@@ -53,7 +64,7 @@ const Hero = () => {
           <div className="inline-flex items-center gap-2 rounded border border-[#DCD8CF] bg-[#F3F1EC] px-3 py-1 text-xs text-[#4C4A44]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#18181B]" />
             <span className="font-mono-label tracking-wide">
-              PERN STACK · GEMINI 3.1 · CLIPDROP · CLOUDINARY
+              PERN STACK · PGVECTOR HYBRID RAG · GEMINI 3.1 · CLIPDROP
             </span>
           </div>
 

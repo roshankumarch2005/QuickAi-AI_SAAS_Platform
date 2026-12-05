@@ -5,7 +5,24 @@ export const getUserCreations = async (req, res) => {
     const { userId } = await req.auth();
     const creations =
       await sql`SELECT * FROM creations WHERE user_id = ${userId} ORDER BY created_at DESC`;
-    res.json({ success: true, creations });
+
+    let ragDocCount = 0;
+    try {
+      const [row] =
+        await sql`SELECT COUNT(*)::int AS cnt FROM rag_documents WHERE user_id = ${userId}`;
+      ragDocCount = row?.cnt || 0;
+    } catch {
+      ragDocCount = 0;
+    }
+
+    res.json({
+      success: true,
+      creations,
+      plan: req.plan,
+      freeUsage: req.free_usage ?? 0,
+      freeLimit: 10,
+      ragDocCount,
+    });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

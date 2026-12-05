@@ -46,11 +46,11 @@ export const AiToolsData = [
     path: "/ai/blog-titles",
   },
   {
-    title: "PDF & Notes Q&A",
-    category: "RESEARCH",
+    title: "PDF Hybrid RAG",
+    category: "RAG · VECTOR",
     proOnly: true,
     description:
-      "Upload papers or study notes to get executive summaries, key takeaways, flashcards, and grounded follow-up Q&A.",
+      "Index multi-page PDFs into Neon pgvector (768d), query with Hybrid RRF + citations, and benchmark Hit@5 & MRR@5.",
     Icon: BookOpen,
     accent: "#B45309",
     path: "/ai/pdf-qa",
