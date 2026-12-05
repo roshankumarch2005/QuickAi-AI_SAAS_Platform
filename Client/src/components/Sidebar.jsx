@@ -1,5 +1,7 @@
 import { Show, useClerk, useUser } from "@clerk/react";
 import {
+  BookOpen,
+  Code2,
   Eraser,
   FileText,
   Hash,
@@ -13,14 +15,16 @@ import {
 import { NavLink } from "react-router-dom";
 
 const navItems = [
-  { to: "/ai", label: "Dashboard", Icon: House },
-  { to: "/ai/review-resume", label: "Review Resume", Icon: FileText },
-  { to: "/ai/write-article", label: "Write Article", Icon: SquarePen },
-  { to: "/ai/blog-titles", label: "Blog Titles", Icon: Hash },
-  { to: "/ai/generate-images", label: "Generate Images", Icon: Image },
-  { to: "/ai/remove-background", label: "Remove Background", Icon: Eraser },
-  { to: "/ai/remove-object", label: "Remove Object", Icon: Scissors },
-  { to: "/ai/community", label: "Community", Icon: Users },
+  { to: "/ai", label: "Dashboard", Icon: House, pro: false },
+  { to: "/ai/review-resume", label: "Resume Studio", Icon: FileText, pro: true },
+  { to: "/ai/write-article", label: "Write Article", Icon: SquarePen, pro: false },
+  { to: "/ai/blog-titles", label: "Blog Titles", Icon: Hash, pro: false },
+  { to: "/ai/pdf-qa", label: "PDF & Notes Q&A", Icon: BookOpen, pro: true },
+  { to: "/ai/code-review", label: "Code Reviewer", Icon: Code2, pro: true },
+  { to: "/ai/generate-images", label: "Generate Images", Icon: Image, pro: true },
+  { to: "/ai/remove-background", label: "Remove Background", Icon: Eraser, pro: true },
+  { to: "/ai/remove-object", label: "Remove Object", Icon: Scissors, pro: true },
+  { to: "/ai/community", label: "Community", Icon: Users, pro: false },
 ];
 
 const Sidebar = ({ sidebar, setSidebar }) => {
@@ -35,7 +39,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         sidebar ? "translate-x-0" : "max-sm:-translate-x-full"
       }`}
     >
-      <div className="w-full py-5">
+      <div className="w-full overflow-y-auto py-5">
         <div className="px-4 pb-4">
           <div className="flex items-center gap-3 rounded-md border border-[#E2DFD7] bg-white px-3 py-2.5">
             <img
@@ -61,14 +65,14 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         </p>
 
         <nav className="space-y-1 px-3 text-sm font-medium text-[#4C4A44]">
-          {navItems.map(({ to, label, Icon }) => (
+          {navItems.map(({ to, label, Icon, pro }) => (
             <NavLink
               key={to}
               to={to}
               end={to === "/ai"}
               onClick={() => setSidebar(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-md px-3 py-2 transition ${
+                `flex items-center justify-between gap-2 rounded-md px-3 py-2 transition ${
                   isActive
                     ? "border border-[#D6D2C9] bg-white font-semibold text-[#B45309] shadow-2xs"
                     : "border border-transparent hover:bg-[#EAE7DF] hover:text-[#18181B]"
@@ -77,12 +81,19 @@ const Sidebar = ({ sidebar, setSidebar }) => {
             >
               {({ isActive }) => (
                 <>
-                  <Icon
-                    className={`h-4 w-4 ${
-                      isActive ? "text-[#B45309]" : "text-[#6E6B63]"
-                    }`}
-                  />
-                  <span>{label}</span>
+                  <span className="flex items-center gap-3 truncate">
+                    <Icon
+                      className={`h-4 w-4 shrink-0 ${
+                        isActive ? "text-[#B45309]" : "text-[#6E6B63]"
+                      }`}
+                    />
+                    <span className="truncate">{label}</span>
+                  </span>
+                  {pro && (
+                    <span className="font-mono-label rounded border border-[#E7D8AF] bg-[#FFFBEB] px-1.5 py-0.5 text-[9px] font-medium text-[#B45309]">
+                      PRO
+                    </span>
+                  )}
                 </>
               )}
             </NavLink>
@@ -98,14 +109,12 @@ const Sidebar = ({ sidebar, setSidebar }) => {
         >
           Account &amp; Billing
         </button>
-        <button
-          type="button"
+
+        <LogOut
           onClick={signOut}
-          aria-label="Sign out"
-          className="rounded p-1.5 text-[#6E6B63] transition hover:bg-[#EAE7DF] hover:text-[#18181B] cursor-pointer"
-        >
-          <LogOut className="h-4 w-4" />
-        </button>
+          title="Sign out"
+          className="h-4 w-4 cursor-pointer text-[#6E6B63] transition hover:text-[#18181B]"
+        />
       </div>
     </aside>
   );

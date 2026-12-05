@@ -27,6 +27,14 @@ app.use(requireAuth())
 app.use('/api/ai', aiRouter)
 app.use('/api/user', userRouter)
 
+app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
+  res.status(err.status || 400).json({
+    success: false,
+    message: err?.message || "Unexpected request error",
+  });
+});
+
 const PORT = process.env.PORT || 3000;
 
 // To start this App

@@ -56,3 +56,66 @@ export const toggleLikeCreation = async (req, res) => {
     res.status(500).json({ success: false, message: error.message });
   }
 };
+
+export const togglePublishCreation = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    const { id } = req.body;
+
+    if (!id) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Creation ID is required" });
+    }
+
+    const [updated] = await sql`
+      UPDATE creations
+      SET publish = NOT COALESCE(publish, false)
+      WHERE id = ${id} AND user_id = ${userId}
+      RETURNING id, publish
+    `;
+
+    if (!updated) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Creation not found" });
+    }
+
+    res.json({
+      success: true,
+      publish: updated.publish,
+      message: updated.publish ? "Published to Community" : "Moved to Private",
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+export const deleteUserCreation = async (req, res) => {
+  try {
+    const { userId } = await req.auth();
+    const { id } = req.params;
+
+    if (!id) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Creation ID is required" });
+    }
+
+    const [deleted] = await sql`
+      DELETE FROM creations
+      WHERE id = ${id} AND user_id = ${userId}
+      RETURNING id
+    `;
+
+    if (!deleted) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Creation not found" });
+    }
+
+    res.json({ success: true, message: "Creation deleted" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};

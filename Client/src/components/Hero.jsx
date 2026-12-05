@@ -8,9 +8,9 @@ const previewTabs = [
     id: "resume",
     label: "Resume ATS",
     badge: "PDF PARSE + GEMINI",
-    title: "ATS Review — EE23B009_Resume.pdf",
+    title: "ATS Review: EE23B009_Resume.pdf",
     lines: [
-      "Overall Score: 8.5 / 10 — Strong quantified ML metrics.",
+      "Overall Score: 8.5 / 10, strong quantified ML metrics.",
       "Strength: 3D medical segmentation benchmarks clearly cited.",
       "Action: Add latency and dataset size to full-stack bullets.",
     ],

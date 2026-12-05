@@ -12,7 +12,9 @@ const TYPE_FILTERS = [
   { id: "article", label: "Articles" },
   { id: "blog-title", label: "Titles" },
   { id: "image", label: "Images" },
-  { id: "resume-review", label: "Resume Reviews" },
+  { id: "resume-review", label: "Resume Studio" },
+  { id: "pdf-qa", label: "PDF Q&A" },
+  { id: "code-review", label: "Code Reviews" },
 ];
 
 const Dashboard = () => {
@@ -52,6 +54,44 @@ const Dashboard = () => {
     };
   }, [getToken]);
 
+  const handleDelete = async (id) => {
+    try {
+      const { data } = await axios.delete(`/api/user/creation/${id}`, {
+        headers: { Authorization: `Bearer ${await getToken()}` },
+      });
+      if (data.success) {
+        setCreations((prev) => prev.filter((item) => item.id !== id));
+        toast.success("Creation deleted");
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
+  const handleTogglePublish = async (id) => {
+    try {
+      const { data } = await axios.post(
+        "/api/user/toggle-publish-creation",
+        { id },
+        { headers: { Authorization: `Bearer ${await getToken()}` } },
+      );
+      if (data.success) {
+        setCreations((prev) =>
+          prev.map((item) =>
+            item.id === id ? { ...item, publish: data.publish } : item,
+          ),
+        );
+        toast.success(data.message);
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(error.message);
+    }
+  };
+
   const filteredCreations = useMemo(() => {
     return creations.filter((item) => {
       const matchesType = activeFilter === "all" || item.type === activeFilter;
@@ -74,8 +114,8 @@ const Dashboard = () => {
           Workspace Overview
         </h1>
         <p className="text-sm text-[#5C5A54]">
-          Review your saved articles, blog title batches, images, and resume
-          evaluations.
+          Review, export, publish, or clean up your saved generations across all
+          studio modules.
         </p>
       </div>
 
@@ -156,13 +196,18 @@ const Dashboard = () => {
         </div>
       ) : filteredCreations.length === 0 ? (
         <div className="mt-6 max-w-5xl rounded-md border border-dashed border-[#D4D0C7] bg-white p-10 text-center text-sm text-[#5C5A54]">
-          No creations match the current filter. Try generating an article,
-          image, or resume review from the sidebar.
+          No creations match the current filter. Try generating from any module in
+          the sidebar.
         </div>
       ) : (
         <div className="mt-4 space-y-3">
           {filteredCreations.map((item) => (
-            <CreationItem key={item.id} item={item} />
+            <CreationItem
+              key={item.id}
+              item={item}
+              onDelete={handleDelete}
+              onTogglePublish={handleTogglePublish}
+            />
           ))}
         </div>
       )}

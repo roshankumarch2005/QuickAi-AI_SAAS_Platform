@@ -78,6 +78,32 @@ body {
   font-weight: 600;
 }
 
+.reset-tw pre {
+  background: #f3f1ed;
+  border: 1px solid #e5e2dc;
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 0.9rem;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #18181b;
+}
+
+.reset-tw code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.85em;
+  background: #f3f1ed;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.reset-tw pre code {
+  background: transparent;
+  padding: 0;
+}
+
 .cl-drawerRoot {
   z-index: 30;
 }

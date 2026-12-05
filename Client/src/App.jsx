@@ -8,6 +8,8 @@ import GenerateImages from "./pages/GenerateImages";
 import RemoveBackground from "./pages/RemoveBackground";
 import RemoveObject from "./pages/RemoveObject";
 import ReviewResume from "./pages/ReviewResume";
+import PdfAssistant from "./pages/PdfAssistant";
+import CodeReviewer from "./pages/CodeReviewer";
 import Community from "./pages/Community";
 import { Toaster } from "react-hot-toast";
 
@@ -18,17 +20,15 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/ai" element={<Layout />}>
-          {/* "Dashboard" is the Default Landing when the Layout Mounted */}
           <Route index element={<Dashboard />} />
-
-          {/* Renders only when URL matches that specific segment
-              Requires explicit navigation to that path */}
           <Route path="write-article" element={<WriteArticle />} />
           <Route path="blog-titles" element={<BlogTitles />} />
           <Route path="generate-images" element={<GenerateImages />} />
           <Route path="remove-background" element={<RemoveBackground />} />
           <Route path="remove-object" element={<RemoveObject />} />
           <Route path="review-resume" element={<ReviewResume />} />
+          <Route path="pdf-qa" element={<PdfAssistant />} />
+          <Route path="code-review" element={<CodeReviewer />} />
           <Route path="community" element={<Community />} />
         </Route>
       </Routes>

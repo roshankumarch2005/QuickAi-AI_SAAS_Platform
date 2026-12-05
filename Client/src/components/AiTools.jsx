@@ -16,16 +16,16 @@ const AiTools = () => {
             Studio Modules
           </p>
           <h2 className="font-serif-display mt-2 text-3xl text-[#18181B] sm:text-4xl">
-            Six focused tools, zero clutter.
+            Eight focused tools, zero clutter.
           </h2>
         </div>
         <p className="max-w-md text-sm text-[#5C5A54]">
           Every generation is stored in your workspace history so you can
-          revisit, copy, or publish outputs anytime.
+          revisit, copy, export, or publish outputs anytime.
         </p>
       </div>
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {AiToolsData.map((tool) => (
           <button
             type="button"
@@ -41,9 +41,16 @@ const AiTools = () => {
                 >
                   <tool.Icon className="h-5 w-5" />
                 </div>
-                <span className="font-mono-label rounded border border-[#E5E2DC] bg-[#FAF9F7] px-2 py-0.5 text-[10px] text-[#5C5A54]">
-                  {tool.category}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  {tool.proOnly && (
+                    <span className="font-mono-label rounded border border-[#E7D8AF] bg-[#FFFBEB] px-1.5 py-0.5 text-[9px] font-semibold text-[#B45309]">
+                      PRO
+                    </span>
+                  )}
+                  <span className="font-mono-label rounded border border-[#E5E2DC] bg-[#FAF9F7] px-2 py-0.5 text-[10px] text-[#5C5A54]">
+                    {tool.category}
+                  </span>
+                </div>
               </div>
 
               <h3 className="mt-5 text-lg font-semibold text-[#18181B]">

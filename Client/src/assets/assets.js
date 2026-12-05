@@ -1,5 +1,7 @@
 import logo from "./logo.svg";
 import {
+  BookOpen,
+  Code2,
   SquarePen,
   Hash,
   Image,
@@ -14,10 +16,11 @@ export const assets = {
 
 export const AiToolsData = [
   {
-    title: "Resume Reviewer",
+    title: "Resume Career Studio",
     category: "CAREER",
+    proOnly: true,
     description:
-      "Extract text from PDF resumes and get structured ATS scoring, gap analysis, and actionable bullet feedback.",
+      "ATS scoring, optional job-description keyword matching, STAR bullet rewrites, tailored cover letters, and mock interview prep.",
     Icon: FileText,
     accent: "#B45309",
     path: "/ai/review-resume",
@@ -25,8 +28,9 @@ export const AiToolsData = [
   {
     title: "Article Writer",
     category: "WRITING",
+    proOnly: false,
     description:
-      "Draft long-form articles tailored to target word counts with clean Markdown formatting ready to publish.",
+      "Draft long-form articles cleanly in Markdown, with live streaming, inline refinements, and cover prompt handoff on Pro.",
     Icon: SquarePen,
     accent: "#18181B",
     path: "/ai/write-article",
@@ -34,15 +38,37 @@ export const AiToolsData = [
   {
     title: "Blog Title Generator",
     category: "IDEATION",
+    proOnly: false,
     description:
-      "Generate ten distinct headline angles across technology, business, education, and editorial niches.",
+      "Generate ten headline angles across niches and jump straight into Article Writer from any selected title.",
     Icon: Hash,
     accent: "#92400E",
     path: "/ai/blog-titles",
   },
   {
+    title: "PDF & Notes Q&A",
+    category: "RESEARCH",
+    proOnly: true,
+    description:
+      "Upload papers or study notes to get executive summaries, key takeaways, flashcards, and grounded follow-up Q&A.",
+    Icon: BookOpen,
+    accent: "#B45309",
+    path: "/ai/pdf-qa",
+  },
+  {
+    title: "Code Reviewer",
+    category: "ENGINEERING",
+    proOnly: true,
+    description:
+      "Inspect code snippets for edge-case bugs, time/space complexity, cleaner refactors, and unit test scenarios.",
+    Icon: Code2,
+    accent: "#18181B",
+    path: "/ai/code-review",
+  },
+  {
     title: "Image Generation",
     category: "MEDIA",
+    proOnly: true,
     description:
       "Turn text prompts and style presets into high-resolution assets backed by Clipdrop and Cloudinary.",
     Icon: Image,
@@ -52,8 +78,9 @@ export const AiToolsData = [
   {
     title: "Background Removal",
     category: "MEDIA",
+    proOnly: true,
     description:
-      "Isolate subjects from product shots or portraits cleanly using server-side Cloudinary transformations.",
+      "Isolate subjects from portraits or product shots with an interactive Before/After comparison slider.",
     Icon: Eraser,
     accent: "#B45309",
     path: "/ai/remove-background",
@@ -61,8 +88,9 @@ export const AiToolsData = [
   {
     title: "Object Removal",
     category: "MEDIA",
+    proOnly: true,
     description:
-      "Specify any unwanted element in an uploaded photo and remove it cleanly while preserving context.",
+      "Specify any unwanted element in an uploaded photo, erase it cleanly, and compare before/after side by side.",
     Icon: Scissors,
     accent: "#3F3F46",
     path: "/ai/remove-object",

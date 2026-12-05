@@ -10,7 +10,7 @@ export const auth = async (req, res, next) => {
 
     const hasPremiumPlan = await has({ plan: "premium" });
 
-    // In newer @clerk/express versions, clerkClient is a function — call it first
+    // In newer @clerk/express versions, clerkClient is a factory function; call it first.
     const client = typeof clerkClient === "function" ? clerkClient() : clerkClient;
 
     const user = await client.users.getUser(userId);
